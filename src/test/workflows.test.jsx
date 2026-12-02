@@ -1,0 +1,147 @@
+import { describe, it, expect } from 'vitest'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { Provider } from 'react-redux'
+import { createAppStore } from '@/app/store'
+import { AppLayout } from '@/components/layout/AppLayout'
+import { NotebookSetup } from '@/components/notebook/NotebookSetup'
+import { BlockEditor } from '@/components/blocks/BlockEditor'
+import { useAppSelector } from '@/app/hooks'
+
+function TestWorkspace() {
+  const activeView = useAppSelector((state) => state.notebook.activeView)
+  return (
+    <AppLayout>
+      {activeView === 'setup' && <NotebookSetup />}
+      {activeView === 'editor' && <BlockEditor />}
+    </AppLayout>
+  )
+}
+
+function renderAppWithStore() {
+  const store = createAppStore()
+  const utils = render(
+    <Provider store={store}>
+      <TestWorkspace />
+    </Provider>,
+  )
+  return { store, ...utils }
+}
+
+describe('End-to-end UI workflows', () => {
+  it('Workflow A: creates notebook, manages members, transitions to editor, adds blocks and snippets', () => {
+    const { store } = renderAppWithStore()
+
+    expect(
+      screen.getAllByText(/Your notebook exists only in this browser session/i).length,
+    ).toBeGreaterThan(0)
+
+    const titleInput = screen.getByLabelText(/Notebook Title/i)
+    fireEvent.change(titleInput, { target: { value: 'World Finals Notebook' } })
+
+    const memberInput = screen.getByLabelText(/New team member name/i)
+    fireEvent.change(memberInput, { target: { value: 'Alice' } })
+    fireEvent.click(screen.getByRole('button', { name: /^Add$/i }))
+
+    fireEvent.change(memberInput, { target: { value: 'Bob' } })
+    fireEvent.click(screen.getByRole('button', { name: /^Add$/i }))
+
+    expect(store.getState().notebook.members).toHaveLength(2)
+
+    fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
+    expect(store.getState().notebook.activeView).toBe('editor')
+
+    // Create first block
+    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+    expect(store.getState().blocks.items).toHaveLength(1)
+
+    // Add a Python snippet
+    fireEvent.click(screen.getByRole('button', { name: /^Python$/i }))
+    expect(store.getState().blocks.items[0].snippets).toHaveLength(2)
+  })
+
+  it('Workflow B: uploads C++, Python, TXT, and TEX files and rejects unsupported extensions', async () => {
+    const { store } = renderAppWithStore()
+    fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+
+    const uploadInputs = screen.getAllByLabelText(/Upload snippet file/i)
+    const mainUploader = uploadInputs[0]
+
+    const makeFile = (name, text) => {
+      const f = new File([text], name, { type: 'text/plain' })
+      f.text = async () => text
+      return f
+    }
+
+    fireEvent.change(mainUploader, {
+      target: { files: [makeFile('dijkstra.cpp', '#include <bits/stdc++.h>\nint main(){}')] },
+    })
+    await waitFor(() => {
+      const snips = store.getState().blocks.items[0].snippets
+      expect(snips.some((s) => s.title === 'dijkstra' && s.type === 'cpp')).toBe(true)
+    })
+
+    fireEvent.change(mainUploader, {
+      target: { files: [makeFile('solver.py', 'def solve():\n    pass')] },
+    })
+    await waitFor(() => {
+      const snips = store.getState().blocks.items[0].snippets
+      expect(snips.some((s) => s.title === 'solver' && s.type === 'python')).toBe(true)
+    })
+
+    fireEvent.change(mainUploader, {
+      target: { files: [makeFile('notes.txt', 'Use 0-indexed arrays.')] },
+    })
+    await waitFor(() => {
+      const snips = store.getState().blocks.items[0].snippets
+      expect(snips.some((s) => s.title === 'notes' && s.type === 'text')).toBe(true)
+    })
+
+    fireEvent.change(mainUploader, {
+      target: { files: [makeFile('formula.tex', '$O(V + E)$')] },
+    })
+    await waitFor(() => {
+      const snips = store.getState().blocks.items[0].snippets
+      expect(snips.some((s) => s.title === 'formula' && s.type === 'latex')).toBe(true)
+    })
+
+    // Unsupported extension shows alert
+    fireEvent.change(mainUploader, {
+      target: { files: [makeFile('photo.png', 'binary')] },
+    })
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/Unsupported file type/i)
+    })
+  })
+
+  it('Workflow C: manages categories via dialog and preserves blocks on category delete', async () => {
+    const { store } = renderAppWithStore()
+    fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+
+    // Open Categories manager
+    fireEvent.click(screen.getByRole('button', { name: /Categories/i }))
+    const catInput = screen.getByLabelText(/New category name/i)
+    fireEvent.change(catInput, { target: { value: 'Graph Theory' } })
+    fireEvent.click(screen.getByRole('button', { name: /^Add$/i }))
+
+    expect(store.getState().categories.items).toHaveLength(1)
+    const catId = store.getState().categories.items[0].id
+
+    // Rename category
+    fireEvent.click(screen.getByRole('button', { name: /Rename Graph Theory/i }))
+    const renameInput = screen.getByLabelText(/Rename category/i)
+    fireEvent.change(renameInput, { target: { value: 'Shortest Paths' } })
+    fireEvent.click(screen.getByRole('button', { name: /Save category name/i }))
+    expect(store.getState().categories.items[0].name).toBe('Shortest Paths')
+
+    // Delete category and confirm
+    fireEvent.click(screen.getByRole('button', { name: /Delete Shortest Paths/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Delete Category/i }))
+
+    expect(store.getState().categories.items).toHaveLength(0)
+    expect(store.getState().blocks.items).toHaveLength(1)
+    expect(store.getState().blocks.items[0].categoryId).toBeNull()
+    expect(catId).toBeTruthy()
+  })
+})
