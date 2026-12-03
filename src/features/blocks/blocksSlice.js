@@ -38,7 +38,7 @@ const blocksSlice = createSlice({
           : [createDefaultSnippet(initialSnippet)]
         const block = {
           id,
-          title: String(title || 'Untitled Block').trim() || 'Untitled Block',
+          title: String(title || 'Untitled Topic').trim() || 'Untitled Topic',
           categoryId: categoryId || null,
           snippets,
         }
@@ -46,7 +46,7 @@ const blocksSlice = createSlice({
         state.selectedBlockId = block.id
         state.selectedSnippetId = snippets[0]?.id ?? null
       },
-      prepare({ title = 'Untitled Block', categoryId = null, initialSnippet, initialSnippets } = {}) {
+      prepare({ title = 'Untitled Topic', categoryId = null, initialSnippet, initialSnippets } = {}) {
         return {
           payload: {
             id: createId('blk'),
@@ -100,7 +100,7 @@ const blocksSlice = createSlice({
       }))
       const copy = {
         id: createId('blk'),
-        title: `${source.title || 'Untitled Block'} (Copy)`,
+        title: `${source.title || 'Untitled Topic'} (Copy)`,
         categoryId: source.categoryId,
         snippets: newSnippets,
       }

@@ -170,24 +170,30 @@ export function BlockList({ onAfterSelect, treeState }) {
   return (
     <div className="flex h-full flex-col bg-white">
       <div className="space-y-2.5 border-b border-neutral-200 p-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="space-y-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
             Topics ({blocks.length})
           </span>
-          <div className="flex items-center gap-1">
+          <div className="grid grid-cols-2 gap-1.5">
             <Button
               type="button"
               size="sm"
               variant="outline"
               onClick={() => setCategoryDialogOpen(true)}
               title="Manage categories"
+              className="min-w-0 w-full gap-1 px-1.5"
             >
-              <Tag className="h-3.5 w-3.5" />
-              <span className="text-xs">Categories</span>
+              <Tag className="h-3.5 w-3.5 shrink-0" />
+              <span className="min-w-0 truncate text-xs">Categories</span>
             </Button>
-            <Button type="button" size="sm" onClick={handleCreateTopic}>
-              <Plus className="h-3.5 w-3.5" />
-              <span>Add Topic</span>
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleCreateTopic}
+              className="min-w-0 w-full gap-1 px-1.5"
+            >
+              <Plus className="h-3.5 w-3.5 shrink-0" />
+              <span className="min-w-0 truncate">Add Topic</span>
             </Button>
           </div>
         </div>

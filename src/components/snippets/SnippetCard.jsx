@@ -100,7 +100,7 @@ export function SnippetCard({
           </Select>
 
           <SnippetUploader
-            label="Import"
+            label="Import File"
             variant="ghost"
             size="sm"
             onImported={({ title, type, content }) =>

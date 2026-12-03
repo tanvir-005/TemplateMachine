@@ -19,8 +19,6 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 export function NotebookSetup() {
   const dispatch = useAppDispatch()
   const notebook = useAppSelector((state) => state.notebook)
-  const blockCount = useAppSelector((state) => state.blocks.items.length)
-  const categoryCount = useAppSelector((state) => state.categories.items.length)
 
   const [newMemberName, setNewMemberName] = useState('')
   const [titleError, setTitleError] = useState('')
@@ -48,8 +46,6 @@ export function NotebookSetup() {
     }
     dispatch(setActiveView('editor'))
   }
-
-  const hasContent = blockCount > 0 || categoryCount > 0 || notebook.members.length > 0
 
   return (
     <div className="flex-1 overflow-y-auto bg-neutral-50/70 px-4 py-8">
@@ -200,13 +196,7 @@ export function NotebookSetup() {
           <Button
             type="button"
             variant="outline"
-            onClick={() => {
-              if (hasContent) {
-                setConfirmResetOpen(true)
-              } else {
-                dispatch(resetNotebook())
-              }
-            }}
+            onClick={() => setConfirmResetOpen(true)}
           >
             <RotateCcw className="h-4 w-4" />
             New Blank Notebook
@@ -223,7 +213,7 @@ export function NotebookSetup() {
         open={confirmResetOpen}
         onOpenChange={setConfirmResetOpen}
         title="Start a new blank notebook?"
-        description="This will clear all current topics, categories, and team details in this session."
+        description="This will clear notebook details, team members, topics, categories, snippets, and document layout settings in this browser session."
         confirmLabel="Reset Notebook"
         onConfirm={() => dispatch(resetNotebook())}
       />

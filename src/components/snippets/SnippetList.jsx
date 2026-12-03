@@ -129,7 +129,7 @@ export function SnippetList({ block }) {
         <EmptyState
           icon={FileText}
           title="This topic has no snippets"
-          description="Every topic needs at least one snippet to appear in the generated PDF. Add a snippet or upload a .cpp, .py, .tex, or .txt file."
+          description="A topic appears in the PDF only when at least one snippet has content. Add a snippet or upload a .cpp, .py, .tex, or .txt file."
           actionLabel="Add C++ Snippet"
           onAction={() => handleAddSnippet('cpp')}
         />

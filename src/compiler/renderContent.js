@@ -45,7 +45,7 @@ export function renderContentHtml({ blocks, categories }) {
 
   for (const block of blocks || []) {
     const categoryName = block.categoryId ? categoryMap.get(block.categoryId) : null
-    const blockTitle = block.title?.trim() || 'Untitled Block'
+    const blockTitle = block.title?.trim() || 'Untitled Topic'
 
     const renderedSnippets = []
     for (const snippet of block.snippets || []) {

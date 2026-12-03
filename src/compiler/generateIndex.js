@@ -30,7 +30,7 @@ export function buildTocGroups({ blocks, categories }) {
 
     groupMap.get(groupKey).items.push({
       id: block.id,
-      title: block.title?.trim() || 'Untitled Block',
+      title: block.title?.trim() || 'Untitled Topic',
     })
   }
 

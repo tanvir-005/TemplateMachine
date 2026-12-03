@@ -69,9 +69,10 @@ export function PDFToolbar({
           size="sm"
           disabled={!canExport || isRendering}
           onClick={onDownloadPdf}
+          title="Opens the print dialog; choose Save as PDF to create a PDF file"
         >
           <FileDown className="h-3.5 w-3.5" />
-          <span>Download PDF</span>
+          <span>Save as PDF</span>
         </Button>
       </div>
     </div>

@@ -35,7 +35,6 @@ export function AdvancedImportDialog() {
     setPreview(null)
     setError('')
     setSuccess('')
-    inputRef.current?.click()
   }
 
   const handleFolderChange = async (event) => {
@@ -113,7 +112,7 @@ export function AdvancedImportDialog() {
     }
 
     setSuccess(
-      `Imported ${preview.categoryCount} ${preview.categoryCount === 1 ? 'category' : 'categories'}, ${preview.blockCount} ${preview.blockCount === 1 ? 'topic' : 'topics'}, and ${preview.snippetCount} ${preview.snippetCount === 1 ? 'snippet' : 'snippets'}.`,
+      `Added ${preview.snippetCount} ${preview.snippetCount === 1 ? 'snippet' : 'snippets'} across ${preview.categoryCount} ${preview.categoryCount === 1 ? 'category' : 'categories'} and ${preview.blockCount} ${preview.blockCount === 1 ? 'topic' : 'topics'}.`,
     )
     setOpen(false)
   }
@@ -145,16 +144,47 @@ export function AdvancedImportDialog() {
           <DialogHeader>
             <DialogTitle>Advanced Folder Import</DialogTitle>
             <DialogDescription>
-              Import files organized as Category / Topic / file. Supported formats include C++,
-              Python, text, and LaTeX files.
+              Review a folder before adding its supported files as snippets in your notebook.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-600">
-              Choose a folder containing category folders, each with topic folders and supported
-              snippet files. Matching existing categories and topics will be reused.
-            </div>
+            <section className="space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-700">
+              <div>
+                <h3 className="font-semibold text-neutral-900">Folder structure</h3>
+                <p className="mt-1">
+                  Choose one folder with category folders, topic folders inside them, and supported
+                  files inside each topic. For example for the structure below, select 'Template' folder:
+                </p>
+                <pre className="mt-2 overflow-x-auto rounded-md border border-neutral-200 bg-white p-2 font-mono text-[11px] leading-relaxed">
+{`My Template/
+  Graph Theory/
+    Traversal/
+      bfs.cpp
+      dfs.py
+    Shortest Paths/
+      dijkstra.cpp
+  Number Theory/
+    GCD LCM/
+      built-in functions.cpp
+    Sieve/
+      sieve of eratosthenes.cpp
+      modified sieve.py`}
+                </pre>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900">Supported files</h3>
+                <p className="mt-1">
+                  C++: .cpp, .cc, .cxx, .c, .h, .hpp · Python: .py · Text: .txt · LaTeX: .tex
+                </p>
+              </div>
+              <p>
+                Empty or unreadable files, unsupported formats, and files over 2 MB are listed in
+                the preview and skipped. Matching categories and topics are reused; duplicate
+                snippet names receive a suffix. Nothing is added until you confirm with Import
+                Files.
+              </p>
+            </section>
 
             <Button
               type="button"
@@ -187,7 +217,7 @@ export function AdvancedImportDialog() {
                   {[
                     ['Categories', preview.categoryCount],
                     ['Topics', preview.blockCount],
-                    ['Snippets / files', preview.snippetCount],
+                    ['Snippets (files)', preview.snippetCount],
                   ].map(([label, count]) => (
                     <div
                       key={label}
@@ -221,7 +251,6 @@ export function AdvancedImportDialog() {
                 )}
               </>
             )}
-
           </div>
 
           <DialogFooter className="flex-col-reverse sm:flex-row">

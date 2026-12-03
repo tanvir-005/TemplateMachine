@@ -78,7 +78,7 @@ export function CategoryManagerDialog({ open, onOpenChange }) {
               <span>Manage Categories</span>
             </DialogTitle>
             <DialogDescription>
-              Create, rename, or remove reusable categories. Deleting a category keeps all its
+              Create, rename, or delete reusable categories. Deleting a category keeps all its
               topics as uncategorized.
             </DialogDescription>
           </DialogHeader>

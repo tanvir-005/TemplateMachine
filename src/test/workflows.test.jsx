@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import { createAppStore } from '@/app/store'
@@ -31,6 +31,20 @@ function renderAppWithStore() {
 }
 
 describe('End-to-end UI workflows', () => {
+  it('confirms before clearing notebook details even when there are no topics', () => {
+    const { store } = renderAppWithStore()
+    fireEvent.change(screen.getByLabelText(/Notebook Title/i), {
+      target: { value: 'My Custom Notebook' },
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: /New Blank Notebook/i }))
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveTextContent(/document layout settings/i)
+
+    fireEvent.click(within(dialog).getByRole('button', { name: /Reset Notebook/i }))
+    expect(store.getState().notebook.title).toBe('Competitive Programming Reference')
+  })
+
   it('Workflow A: creates notebook, manages members, transitions to editor, adds blocks and snippets', () => {
     const { store } = renderAppWithStore()
 
@@ -156,19 +170,26 @@ describe('End-to-end UI workflows', () => {
       </Provider>,
     )
 
+    const folderInput = screen.getByLabelText(/Select folder to import/i)
+    const folderPickerClick = vi.spyOn(folderInput, 'click').mockImplementation(() => {})
     fireEvent.click(screen.getByRole('button', { name: /Advanced Import/i }))
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveClass('max-h-[calc(100dvh-1rem)]')
     expect(dialog).toHaveClass('sm:w-[calc(100%-2rem)]')
+    expect(folderPickerClick).not.toHaveBeenCalled()
+    expect(screen.getByText(/Graph Theory\/[\s\S]*Traversal\/[\s\S]*bfs\.cpp/i)).toBeInTheDocument()
+    expect(screen.getByText(/C\+\+: \.cpp, \.cc, \.cxx, \.c, \.h, \.hpp/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Choose Folder/i }))
+    expect(folderPickerClick).toHaveBeenCalledOnce()
+    folderPickerClick.mockRestore()
 
-    const input = screen.getByLabelText(/Select folder to import/i)
     const file = {
       name: 'bfs.cpp',
       size: 12,
       webkitRelativePath: 'selected/Graphs/Traversal/bfs.cpp',
       text: () => new Promise((resolve) => setTimeout(() => resolve('int bfs() {}'), 10)),
     }
-    fireEvent.change(input, { target: { files: [file] } })
+    fireEvent.change(folderInput, { target: { files: [file] } })
 
     expect(screen.getByRole('status')).toHaveTextContent(/Reading and checking files/i)
     expect(store.getState().categories.items).toHaveLength(0)
@@ -176,7 +197,7 @@ describe('End-to-end UI workflows', () => {
 
     await screen.findByText('Topics')
     expect(screen.getAllByText('Categories').length).toBeGreaterThan(0)
-    expect(screen.getByText('Snippets / files')).toBeInTheDocument()
+    expect(screen.getByText('Snippets (files)')).toBeInTheDocument()
     expect(store.getState().categories.items).toHaveLength(0)
 
     fireEvent.click(screen.getByRole('button', { name: /Import Files/i }))
@@ -186,7 +207,7 @@ describe('End-to-end UI workflows', () => {
     expect(store.getState().blocks.items[0].snippets).toEqual([
       expect.objectContaining({ title: 'bfs', type: 'cpp', content: 'int bfs() {}' }),
     ])
-    expect(screen.getByText('Imported 1 category, 1 topic, and 1 snippet.')).toBeInTheDocument()
+    expect(screen.getByText('Added 1 snippet across 1 category and 1 topic.')).toBeInTheDocument()
   })
 
   it('supports collapsing categories, expanding topic details, and selecting a topic', () => {

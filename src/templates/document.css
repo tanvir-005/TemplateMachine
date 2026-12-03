@@ -193,11 +193,6 @@ body {
   margin-bottom: 4.5mm;
 }
 
-.tm-block-lead {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
 .tm-block-header {
   border-bottom: 0.8pt solid #111827;
   padding-bottom: 1mm;
@@ -331,18 +326,20 @@ body {
 
 @media screen {
   body {
-    background: #e5e7eb;
+    background: #d1d5db;
   }
   .pagedjs_pages {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 20px 12px;
+    gap: 20px;
+    padding: 24px 12px;
+    background: #d1d5db;
   }
   .pagedjs_page {
     background: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    border: 1px solid #9ca3af;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
 }
 
@@ -356,6 +353,7 @@ body {
   }
   .pagedjs_page {
     box-shadow: none;
+    border: 0;
     margin: 0;
   }
 }
