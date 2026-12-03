@@ -26,7 +26,7 @@ export function BlockInspector({ block }) {
       <div>
         <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500">
           <FileCode className="h-3.5 w-3.5" />
-          <span>Block Inspector</span>
+          <span>Topic Inspector</span>
         </div>
 
         {block ? (
@@ -69,7 +69,7 @@ export function BlockInspector({ block }) {
               <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] text-amber-900">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                 <span>
-                  This block currently has no non-empty snippets and will be flagged before PDF
+                  This topic currently has no non-empty snippets and will be flagged before PDF
                   export.
                 </span>
               </div>
@@ -77,7 +77,7 @@ export function BlockInspector({ block }) {
           </div>
         ) : (
           <p className="mt-2 text-xs text-neutral-500">
-            Select a block to inspect or edit its metadata.
+            Select a topic to inspect or edit its metadata.
           </p>
         )}
       </div>

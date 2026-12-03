@@ -20,6 +20,7 @@ import {
   deleteBlock,
   deleteSnippet,
   duplicateBlock,
+  moveBlock,
   reorderBlocks,
   reorderSnippets,
   updateSnippet,
@@ -144,6 +145,51 @@ describe('Redux store slices (in-memory)', () => {
     expect(store.getState().blocks.items[0].categoryId).toBeNull()
     store.dispatch(deleteBlock(copy.id))
     expect(store.getState().blocks.items).toHaveLength(1)
+  })
+
+  it('moves topics between categories and inserts them at the requested position', () => {
+    const store = createAppStore()
+    store.dispatch(addCategory('Graphs'))
+    store.dispatch(addCategory('Data Structures'))
+    const [graphs, dataStructures] = store.getState().categories.items
+
+    store.dispatch(addBlock({ title: 'BFS', categoryId: graphs.id }))
+    const bfsId = store.getState().blocks.items[0].id
+    store.dispatch(addBlock({ title: 'DFS', categoryId: graphs.id }))
+    const dfsId = store.getState().blocks.items[1].id
+    store.dispatch(addBlock({ title: 'Fenwick Tree', categoryId: dataStructures.id }))
+    const fenwickId = store.getState().blocks.items[2].id
+    store.dispatch(addBlock({ title: 'Segment Tree', categoryId: dataStructures.id }))
+    const segmentId = store.getState().blocks.items[3].id
+
+    store.dispatch(
+      moveBlock({
+        activeId: dfsId,
+        overId: segmentId,
+        categoryId: dataStructures.id,
+        position: 'before',
+      }),
+    )
+
+    let blocks = store.getState().blocks.items
+    expect(blocks.map((block) => block.title)).toEqual([
+      'BFS',
+      'Fenwick Tree',
+      'DFS',
+      'Segment Tree',
+    ])
+    expect(blocks.find((block) => block.id === dfsId).categoryId).toBe(dataStructures.id)
+
+    store.dispatch(moveBlock({ activeId: fenwickId, categoryId: graphs.id }))
+    blocks = store.getState().blocks.items
+    expect(blocks.map((block) => block.title)).toEqual([
+      'BFS',
+      'Fenwick Tree',
+      'DFS',
+      'Segment Tree',
+    ])
+    expect(blocks.find((block) => block.id === fenwickId).categoryId).toBe(graphs.id)
+    expect(blocks.find((block) => block.id === bfsId).categoryId).toBe(graphs.id)
   })
 
   it('sanitizes document settings with safe defaults', () => {

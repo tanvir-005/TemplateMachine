@@ -21,7 +21,7 @@ export function BlockHeader({ block }) {
     <div className="rounded-lg border border-neutral-200 bg-white p-4">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_220px_auto] md:items-end">
         <div className="space-y-1.5">
-          <Label htmlFor={`block-title-${block.id}`}>Block Title</Label>
+          <Label htmlFor={`block-title-${block.id}`}>Topic Title</Label>
           <Input
             id={`block-title-${block.id}`}
             value={block.title}
@@ -47,7 +47,7 @@ export function BlockHeader({ block }) {
             variant="outline"
             size="sm"
             onClick={() => dispatch(duplicateBlock(block.id))}
-            title="Duplicate block"
+            title="Duplicate topic"
           >
             <Copy className="h-3.5 w-3.5" />
             <span>Duplicate</span>
@@ -58,7 +58,7 @@ export function BlockHeader({ block }) {
             size="sm"
             onClick={() => setConfirmDeleteOpen(true)}
             className="text-red-600 hover:bg-red-50 hover:text-red-700"
-            title="Delete block"
+            title="Delete topic"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span className="sr-only sm:not-sr-only">Delete</span>
@@ -69,9 +69,9 @@ export function BlockHeader({ block }) {
       <ConfirmDialog
         open={confirmDeleteOpen}
         onOpenChange={setConfirmDeleteOpen}
-        title={`Delete block "${block.title || 'Untitled Block'}"?`}
-        description="This block and all of its snippets will be permanently removed from this session."
-        confirmLabel="Delete Block"
+        title={`Delete topic "${block.title || 'Untitled Topic'}"?`}
+        description="This topic and all of its snippets will be permanently removed from this session."
+        confirmLabel="Delete Topic"
         onConfirm={() => dispatch(deleteBlock(block.id))}
       />
     </div>

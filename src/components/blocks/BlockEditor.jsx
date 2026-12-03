@@ -17,6 +17,14 @@ export function BlockEditor() {
 
   const [leftSheetOpen, setLeftSheetOpen] = useState(false)
   const [rightSheetOpen, setRightSheetOpen] = useState(false)
+  const [collapsedCategoryIds, setCollapsedCategoryIds] = useState(() => new Set())
+  const [expandedTopicIds, setExpandedTopicIds] = useState(() => new Set())
+  const treeState = {
+    collapsedCategoryIds,
+    setCollapsedCategoryIds,
+    expandedTopicIds,
+    setExpandedTopicIds,
+  }
 
   return (
     <div className="flex flex-1 min-h-0 flex-col lg:flex-row bg-neutral-50/70">
@@ -29,7 +37,7 @@ export function BlockEditor() {
           onClick={() => setLeftSheetOpen(true)}
         >
           <PanelLeft className="h-3.5 w-3.5" />
-          <span>Blocks ({blocks.length})</span>
+          <span>Topics ({blocks.length})</span>
         </Button>
         <Button
           type="button"
@@ -44,7 +52,7 @@ export function BlockEditor() {
 
       {/* Desktop Left Panel (~240px-260px) */}
       <aside className="hidden lg:flex lg:w-[252px] lg:shrink-0 lg:flex-col lg:border-r lg:border-neutral-200 lg:bg-white">
-        <BlockList />
+        <BlockList treeState={treeState} />
       </aside>
 
       {/* Center Panel: Main Editor */}
@@ -58,9 +66,9 @@ export function BlockEditor() {
           ) : (
             <EmptyState
               icon={BookPlus}
-              title="No content block selected"
-              description="Create a new block for an algorithm, data structure, or math reference topic to start adding snippets."
-              actionLabel="Create First Block"
+              title="No topic selected"
+              description="Create a topic for an algorithm, data structure, or math reference to start adding snippets."
+              actionLabel="Create First Topic"
               onAction={() => dispatch(addBlock({ title: 'Binary Search' }))}
             />
           )}
@@ -88,8 +96,11 @@ export function BlockEditor() {
 
       {/* Mobile/Tablet Left Sheet */}
       <Sheet open={leftSheetOpen} onOpenChange={setLeftSheetOpen}>
-        <SheetContent side="left" title="Blocks & Categories">
-          <BlockList onAfterSelect={() => setLeftSheetOpen(false)} />
+        <SheetContent side="left" title="Topics & Categories">
+          <BlockList
+            onAfterSelect={() => setLeftSheetOpen(false)}
+            treeState={treeState}
+          />
         </SheetContent>
       </Sheet>
 

@@ -180,7 +180,7 @@ export function PDFPreview() {
                       variant="outline"
                       onClick={() => handleGoFixBlock(warn.blockId)}
                     >
-                      Inspect Block
+                      Inspect Topic
                     </Button>
                   )}
                 </div>

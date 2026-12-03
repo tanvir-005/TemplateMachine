@@ -223,7 +223,7 @@ export function NotebookSetup() {
         open={confirmResetOpen}
         onOpenChange={setConfirmResetOpen}
         title="Start a new blank notebook?"
-        description="This will clear all current blocks, categories, and team details in this session."
+        description="This will clear all current topics, categories, and team details in this session."
         confirmLabel="Reset Notebook"
         onConfirm={() => dispatch(resetNotebook())}
       />

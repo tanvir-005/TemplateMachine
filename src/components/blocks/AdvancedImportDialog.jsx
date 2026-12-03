@@ -113,7 +113,7 @@ export function AdvancedImportDialog() {
     }
 
     setSuccess(
-      `Imported ${preview.categoryCount} ${preview.categoryCount === 1 ? 'category' : 'categories'}, ${preview.blockCount} ${preview.blockCount === 1 ? 'block' : 'blocks'}, and ${preview.snippetCount} ${preview.snippetCount === 1 ? 'snippet' : 'snippets'}.`,
+      `Imported ${preview.categoryCount} ${preview.categoryCount === 1 ? 'category' : 'categories'}, ${preview.blockCount} ${preview.blockCount === 1 ? 'topic' : 'topics'}, and ${preview.snippetCount} ${preview.snippetCount === 1 ? 'snippet' : 'snippets'}.`,
     )
     setOpen(false)
   }
@@ -186,7 +186,7 @@ export function AdvancedImportDialog() {
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {[
                     ['Categories', preview.categoryCount],
-                    ['Blocks / topics', preview.blockCount],
+                    ['Topics', preview.blockCount],
                     ['Snippets / files', preview.snippetCount],
                   ].map(([label, count]) => (
                     <div

@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import { createAppStore } from '@/app/store'
+import { addBlock, addSnippet } from '@/features/blocks/blocksSlice'
+import { addCategory } from '@/features/categories/categoriesSlice'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { NotebookSetup } from '@/components/notebook/NotebookSetup'
 import { BlockEditor } from '@/components/blocks/BlockEditor'
@@ -51,8 +53,8 @@ describe('End-to-end UI workflows', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
     expect(store.getState().notebook.activeView).toBe('editor')
 
-    // Create first block
-    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+    // Create first topic
+    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
     expect(store.getState().blocks.items).toHaveLength(1)
 
     // Add a Python snippet
@@ -63,7 +65,7 @@ describe('End-to-end UI workflows', () => {
   it('Workflow B: uploads C++, Python, TXT, and TEX files and rejects unsupported extensions', async () => {
     const { store } = renderAppWithStore()
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
 
     const uploadInputs = screen.getAllByLabelText(/Upload snippet file/i)
     const mainUploader = uploadInputs[0]
@@ -118,7 +120,7 @@ describe('End-to-end UI workflows', () => {
   it('Workflow C: manages categories via dialog and preserves blocks on category delete', async () => {
     const { store } = renderAppWithStore()
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Create First Block/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
 
     // Open Categories manager
     fireEvent.click(screen.getByRole('button', { name: /Categories/i }))
@@ -172,7 +174,7 @@ describe('End-to-end UI workflows', () => {
     expect(store.getState().categories.items).toHaveLength(0)
     expect(store.getState().blocks.items).toHaveLength(0)
 
-    await screen.findByText('Blocks / topics')
+    await screen.findByText('Topics')
     expect(screen.getAllByText('Categories').length).toBeGreaterThan(0)
     expect(screen.getByText('Snippets / files')).toBeInTheDocument()
     expect(store.getState().categories.items).toHaveLength(0)
@@ -184,6 +186,69 @@ describe('End-to-end UI workflows', () => {
     expect(store.getState().blocks.items[0].snippets).toEqual([
       expect.objectContaining({ title: 'bfs', type: 'cpp', content: 'int bfs() {}' }),
     ])
-    expect(screen.getByText('Imported 1 category, 1 block, and 1 snippet.')).toBeInTheDocument()
+    expect(screen.getByText('Imported 1 category, 1 topic, and 1 snippet.')).toBeInTheDocument()
+  })
+
+  it('supports collapsing categories, expanding topic details, and selecting a topic', () => {
+    const store = createAppStore()
+    store.dispatch(addCategory('Graph Theory'))
+    const categoryId = store.getState().categories.items[0].id
+    store.dispatch(addBlock({ title: 'Breadth First Search', categoryId }))
+    const firstTopicId = store.getState().blocks.items[0].id
+    store.dispatch(
+      addSnippet({
+        blockId: firstTopicId,
+        title: 'Traversal',
+        type: 'cpp',
+        content: 'int bfs() {}',
+      }),
+    )
+    store.dispatch(addBlock({ title: 'Depth First Search', categoryId }))
+
+    render(
+      <Provider store={store}>
+        <BlockList />
+      </Provider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /Collapse Graph Theory category/i }))
+    expect(screen.queryByRole('button', { name: /Select topic Breadth First Search/i })).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: /Expand Graph Theory category/i }))
+    expect(
+      screen.getByRole('button', { name: /Reorder topic Breadth First Search/i }),
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Expand topic Breadth First Search/i }))
+    expect(screen.getByText('2 total · 1 with content')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Select topic Breadth First Search/i }))
+    expect(store.getState().blocks.selectedBlockId).toBe(firstTopicId)
+  })
+
+  it('opens the topic sidebar in the mobile sheet', () => {
+    const store = createAppStore()
+    store.dispatch(addCategory('Graph Theory'))
+    const categoryId = store.getState().categories.items[0].id
+    store.dispatch(addBlock({ title: 'Breadth First Search', categoryId }))
+
+    render(
+      <Provider store={store}>
+        <BlockEditor />
+      </Provider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /Topics \(1\)/i }))
+    let sheet = screen.getByRole('dialog')
+    expect(within(sheet).getByText('Topics (1)')).toBeInTheDocument()
+    fireEvent.click(
+      within(sheet).getByRole('button', { name: /Collapse Graph Theory category/i }),
+    )
+    fireEvent.click(within(sheet).getByRole('button', { name: /Close panel/i }))
+
+    fireEvent.click(screen.getByRole('button', { name: /Topics \(1\)/i }))
+    sheet = screen.getByRole('dialog')
+    expect(
+      within(sheet).getByRole('button', { name: /Expand Graph Theory category/i }),
+    ).toBeInTheDocument()
   })
 })

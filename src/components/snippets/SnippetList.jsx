@@ -128,8 +128,8 @@ export function SnippetList({ block }) {
       {block.snippets.length === 0 ? (
         <EmptyState
           icon={FileText}
-          title="This block has no snippets"
-          description="Every block needs at least one snippet to appear in the generated PDF. Add a snippet or upload a .cpp, .py, .tex, or .txt file."
+          title="This topic has no snippets"
+          description="Every topic needs at least one snippet to appear in the generated PDF. Add a snippet or upload a .cpp, .py, .tex, or .txt file."
           actionLabel="Add C++ Snippet"
           onAction={() => handleAddSnippet('cpp')}
         />
@@ -175,8 +175,8 @@ export function SnippetList({ block }) {
         title={`Delete snippet "${snippetToDelete?.title || 'Untitled'}"?`}
         description={
           isLastSnippet
-            ? 'Warning: This is the last snippet in this block. Deleting it will leave the block empty, which will be flagged during PDF export.'
-            : 'This snippet and its content will be removed from the block.'
+            ? 'Warning: This is the last snippet in this topic. Deleting it will leave the topic empty, which will be flagged during PDF export.'
+            : 'This snippet and its content will be removed from the topic.'
         }
         confirmLabel="Delete Snippet"
         onConfirm={() => {

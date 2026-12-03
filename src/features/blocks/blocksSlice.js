@@ -128,6 +128,36 @@ const blocksSlice = createSlice({
         state.items = arrayMove(state.items, oldIndex, newIndex)
       }
     },
+    moveBlock(state, action) {
+      const { activeId, overId, categoryId, position = 'after' } = action.payload
+      if (!activeId || activeId === overId) return
+
+      const oldIndex = state.items.findIndex((block) => block.id === activeId)
+      if (oldIndex === -1) return
+
+      const [movingBlock] = state.items.splice(oldIndex, 1)
+      if (categoryId !== undefined) {
+        movingBlock.categoryId = categoryId || null
+      }
+
+      const targetIndex = overId
+        ? state.items.findIndex((block) => block.id === overId)
+        : -1
+      let insertIndex
+      if (targetIndex !== -1) {
+        insertIndex = targetIndex + (position === 'before' ? 0 : 1)
+      } else {
+        const targetCategoryId = categoryId !== undefined ? categoryId : movingBlock.categoryId
+        const lastCategoryIndex = state.items.reduce(
+          (lastIndex, block, index) =>
+            block.categoryId === targetCategoryId ? index : lastIndex,
+          -1,
+        )
+        insertIndex = lastCategoryIndex === -1 ? state.items.length : lastCategoryIndex + 1
+      }
+
+      state.items.splice(insertIndex, 0, movingBlock)
+    },
     setSearchQuery(state, action) {
       state.searchQuery = String(action.payload ?? '')
     },
@@ -210,6 +240,7 @@ export const {
   duplicateBlock,
   deleteBlock,
   reorderBlocks,
+  moveBlock,
   setSearchQuery,
   addSnippet,
   updateSnippet,

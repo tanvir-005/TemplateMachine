@@ -1,0 +1,2 @@
+For a prime modulus p, the inverse of a nonzero value a is
+a^(p - 2) modulo p.

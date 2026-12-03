@@ -15,20 +15,20 @@ export function validateNotebookForExport({ notebook, blocks }) {
   if (!Array.isArray(blocks) || blocks.length === 0) {
     errors.push({
       code: 'NO_BLOCKS',
-      message: 'Add at least one content block before exporting.',
+      message: 'Add at least one topic before exporting.',
     })
     return { valid: false, errors, warnings }
   }
 
   for (const block of blocks) {
-    const blockLabel = block.title?.trim() || 'Untitled Block'
+    const blockLabel = block.title?.trim() || 'Untitled Topic'
     const snippets = Array.isArray(block.snippets) ? block.snippets : []
 
     if (snippets.length === 0) {
       errors.push({
         code: 'EMPTY_BLOCK',
         blockId: block.id,
-        message: `Block "${blockLabel}" has no snippets. Add at least one snippet or remove the block.`,
+        message: `Topic "${blockLabel}" has no snippets. Add at least one snippet or remove the topic.`,
       })
       continue
     }
@@ -43,7 +43,7 @@ export function validateNotebookForExport({ notebook, blocks }) {
           code: 'UNSUPPORTED_SNIPPET_TYPE',
           blockId: block.id,
           snippetId: snippet.id,
-          message: `Snippet "${snippetLabel}" in block "${blockLabel}" has unsupported type "${snippet.type}".`,
+          message: `Snippet "${snippetLabel}" in topic "${blockLabel}" has unsupported type "${snippet.type}".`,
         })
         continue
       }
@@ -53,7 +53,7 @@ export function validateNotebookForExport({ notebook, blocks }) {
           code: 'EMPTY_SNIPPET',
           blockId: block.id,
           snippetId: snippet.id,
-          message: `Snippet "${snippetLabel}" in block "${blockLabel}" is empty.`,
+          message: `Snippet "${snippetLabel}" in topic "${blockLabel}" is empty.`,
         })
         continue
       }
@@ -77,7 +77,7 @@ export function validateNotebookForExport({ notebook, blocks }) {
       errors.push({
         code: 'EMPTY_BLOCK_CONTENT',
         blockId: block.id,
-        message: `Block "${blockLabel}" contains no non-empty snippets.`,
+        message: `Topic "${blockLabel}" contains no non-empty snippets.`,
       })
     }
   }

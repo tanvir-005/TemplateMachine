@@ -79,7 +79,7 @@ export function CategoryManagerDialog({ open, onOpenChange }) {
             </DialogTitle>
             <DialogDescription>
               Create, rename, or remove reusable categories. Deleting a category keeps all its
-              blocks as uncategorized.
+              topics as uncategorized.
             </DialogDescription>
           </DialogHeader>
 
@@ -168,7 +168,7 @@ export function CategoryManagerDialog({ open, onOpenChange }) {
                               {cat.name}
                             </span>
                             <span className="ml-2 text-xs text-neutral-500">
-                              ({count} {count === 1 ? 'block' : 'blocks'})
+                              ({count} {count === 1 ? 'topic' : 'topics'})
                             </span>
                           </div>
                           <div className="flex items-center gap-1">
@@ -212,7 +212,7 @@ export function CategoryManagerDialog({ open, onOpenChange }) {
           if (!isOpen) setPendingDelete(null)
         }}
         title={`Delete category "${pendingDelete?.name}"?`}
-        description="Blocks assigned to this category will not be deleted; they will become uncategorized."
+        description="Topics assigned to this category will not be deleted; they will become uncategorized."
         confirmLabel="Delete Category"
         onConfirm={() => {
           if (pendingDelete) {

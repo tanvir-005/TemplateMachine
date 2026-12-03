@@ -96,7 +96,7 @@ export function CategorySelector({ value, onChange, className }) {
 
   return (
     <Select value={selectValue} onValueChange={handleSelectChange}>
-      <SelectTrigger className={className} aria-label="Block category">
+      <SelectTrigger className={className} aria-label="Topic category">
         <SelectValue placeholder="Uncategorized" />
       </SelectTrigger>
       <SelectContent>
