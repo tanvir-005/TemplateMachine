@@ -5,6 +5,7 @@ import { createAppStore } from '@/app/store'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { NotebookSetup } from '@/components/notebook/NotebookSetup'
 import { BlockEditor } from '@/components/blocks/BlockEditor'
+import { BlockList } from '@/components/blocks/BlockList'
 import { useAppSelector } from '@/app/hooks'
 
 function TestWorkspace() {
@@ -143,5 +144,46 @@ describe('End-to-end UI workflows', () => {
     expect(store.getState().blocks.items).toHaveLength(1)
     expect(store.getState().blocks.items[0].categoryId).toBeNull()
     expect(catId).toBeTruthy()
+  })
+
+  it('previews folder imports responsively and creates hierarchy only after confirmation', async () => {
+    const store = createAppStore()
+    render(
+      <Provider store={store}>
+        <BlockList />
+      </Provider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Import/i }))
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveClass('max-h-[calc(100dvh-1rem)]')
+    expect(dialog).toHaveClass('sm:w-[calc(100%-2rem)]')
+
+    const input = screen.getByLabelText(/Select folder to import/i)
+    const file = {
+      name: 'bfs.cpp',
+      size: 12,
+      webkitRelativePath: 'selected/Graphs/Traversal/bfs.cpp',
+      text: () => new Promise((resolve) => setTimeout(() => resolve('int bfs() {}'), 10)),
+    }
+    fireEvent.change(input, { target: { files: [file] } })
+
+    expect(screen.getByRole('status')).toHaveTextContent(/Reading and checking files/i)
+    expect(store.getState().categories.items).toHaveLength(0)
+    expect(store.getState().blocks.items).toHaveLength(0)
+
+    await screen.findByText('Blocks / topics')
+    expect(screen.getAllByText('Categories').length).toBeGreaterThan(0)
+    expect(screen.getByText('Snippets / files')).toBeInTheDocument()
+    expect(store.getState().categories.items).toHaveLength(0)
+
+    fireEvent.click(screen.getByRole('button', { name: /Import Files/i }))
+    expect(store.getState().categories.items.map((category) => category.name)).toEqual(['Graphs'])
+    expect(store.getState().blocks.items).toHaveLength(1)
+    expect(store.getState().blocks.items[0].title).toBe('Traversal')
+    expect(store.getState().blocks.items[0].snippets).toEqual([
+      expect.objectContaining({ title: 'bfs', type: 'cpp', content: 'int bfs() {}' }),
+    ])
+    expect(screen.getByText('Imported 1 category, 1 block, and 1 snippet.')).toBeInTheDocument()
   })
 })

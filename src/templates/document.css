@@ -43,7 +43,7 @@ body {
   page-break-after: always;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: 210mm;
   padding: 12mm 4mm;
 }
@@ -54,21 +54,22 @@ body {
   padding: 14mm 0;
 }
 
-.tm-cover-kicker {
-  font-size: 8.5pt;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #4b5563;
-  margin-bottom: 5mm;
-}
-
 .tm-cover-title {
-  margin: 0 0 8mm 0;
+  margin: 0 0 12mm 0;
   font-size: 24pt;
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
+  color: #030712;
+}
+
+.tm-cover-team {
+  margin: 0 0 10mm;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-align: center;
   color: #030712;
 }
 
@@ -103,7 +104,11 @@ body {
   vertical-align: top;
 }
 
-/* Table of Contents (always single-column) */
+.tm-cover-member {
+  display: block;
+}
+
+/* Table of Contents */
 .tm-toc {
   page: toc;
   break-after: page;
@@ -119,6 +124,12 @@ body {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #111827;
+}
+
+.tm-toc-groups {
+  column-count: var(--tm-columns, 2);
+  column-gap: 5mm;
+  column-rule: 0.4pt solid #e5e7eb;
 }
 
 .tm-toc-group {
@@ -147,6 +158,8 @@ body {
   padding: 0.6mm 0;
   font-size: 9pt;
   color: #1f2937;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .tm-toc-entry {

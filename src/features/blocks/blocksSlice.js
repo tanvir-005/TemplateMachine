@@ -13,7 +13,7 @@ export function isValidSnippetType(type) {
 function createDefaultSnippet(overrides = {}) {
   return {
     id: createId('snip'),
-    title: overrides.title || 'Notes',
+    title: typeof overrides.title === 'string' ? overrides.title : 'Notes',
     type: isValidSnippetType(overrides.type) ? overrides.type : 'text',
     content: typeof overrides.content === 'string' ? overrides.content : '',
   }
@@ -32,25 +32,28 @@ const blocksSlice = createSlice({
   reducers: {
     addBlock: {
       reducer(state, action) {
-        const { id, title, categoryId, initialSnippet } = action.payload
-        const snippet = createDefaultSnippet(initialSnippet)
+        const { id, title, categoryId, initialSnippet, initialSnippets } = action.payload
+        const snippets = Array.isArray(initialSnippets)
+          ? initialSnippets.map(createDefaultSnippet)
+          : [createDefaultSnippet(initialSnippet)]
         const block = {
           id,
           title: String(title || 'Untitled Block').trim() || 'Untitled Block',
           categoryId: categoryId || null,
-          snippets: [snippet],
+          snippets,
         }
         state.items.push(block)
         state.selectedBlockId = block.id
-        state.selectedSnippetId = snippet.id
+        state.selectedSnippetId = snippets[0]?.id ?? null
       },
-      prepare({ title = 'Untitled Block', categoryId = null, initialSnippet } = {}) {
+      prepare({ title = 'Untitled Block', categoryId = null, initialSnippet, initialSnippets } = {}) {
         return {
           payload: {
             id: createId('blk'),
             title,
             categoryId,
             initialSnippet,
+            initialSnippets,
           },
         }
       },

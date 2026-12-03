@@ -65,6 +65,11 @@ export async function readSnippetFile(file, maxBytes = MAX_SNIPPET_FILE_BYTES) {
     throw new Error(`File "${file.name}" contains only whitespace or is empty.`)
   }
 
+  if (new TextEncoder().encode(content).byteLength > maxBytes) {
+    const limitMb = (maxBytes / (1024 * 1024)).toFixed(1)
+    throw new Error(`File "${file.name}" exceeds the ${limitMb} MB size limit.`)
+  }
+
   return {
     title: extractSnippetTitleFromFilename(file.name),
     type,

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { validateNotebookForExport } from '@/compiler/validateNotebook'
 import {
   detectSnippetTypeFromFilename,
@@ -9,9 +9,11 @@ import { renderLatexContent } from '@/compiler/renderLatex'
 import { renderCodeToHtml } from '@/compiler/renderCode'
 import { generateCoverHtml } from '@/compiler/generateCover'
 import { buildTocGroups, generateIndexHtml } from '@/compiler/generateIndex'
-import { extractBlockPageMap } from '@/compiler/paginate'
+import { buildDocumentHtml, extractBlockPageMap, runPaginatedRender } from '@/compiler/paginate'
 import { buildDocumentStyles } from '@/compiler/buildDocumentStyles'
+import { renderContentHtml } from '@/compiler/renderContent'
 import { sanitizePdfFilename } from '@/lib/utils'
+import { parseFolderImportFiles } from '@/lib/folderImport'
 
 describe('File upload and extension detection', () => {
   it('detects all supported snippet extensions', () => {
@@ -57,6 +59,57 @@ describe('File upload and extension detection', () => {
     await expect(
       readSnippetFile({ name: 'huge.cpp', size: 3 * 1024 * 1024, text: async () => 'a' }),
     ).rejects.toThrow(/exceeds/i)
+
+    await expect(
+      readSnippetFile({ name: 'lying.txt', size: 1, text: async () => 'x'.repeat(3 * 1024 * 1024) }),
+    ).rejects.toThrow(/exceeds/i)
+  })
+})
+
+describe('Advanced folder import parsing', () => {
+  const makeFile = (path, content) => {
+    const name = path.split('/').at(-1)
+    return {
+      name,
+      size: new TextEncoder().encode(content).byteLength,
+      webkitRelativePath: path,
+      text: async () => content,
+    }
+  }
+
+  it('groups folder hierarchy, detects extensions, and disambiguates duplicate file titles', async () => {
+    const result = await parseFolderImportFiles([
+      makeFile('root/Graphs/BFS/bfs.cpp', 'int bfs() { return 1; }'),
+      makeFile('root/graphs/bfs/bfs.cc', 'int bfs() { return 2; }'),
+      makeFile('root/Graphs/DFS/dfs.py', 'def dfs(): pass'),
+      makeFile('root/Graphs/DFS/notes.txt', 'Graph notes'),
+      makeFile('root/Graphs/DFS/formula.tex', '$O(V + E)$'),
+      makeFile('root/Graphs/DFS/image.png', 'not supported'),
+      makeFile('root/stray.cpp', 'wrong folder depth'),
+      makeFile('root/Graphs/DFS/empty.py', '   '),
+    ])
+
+    expect(result.categoryCount).toBe(1)
+    expect(result.blockCount).toBe(2)
+    expect(result.snippetCount).toBe(5)
+    expect(result.categories[0].name).toBe('Graphs')
+    expect(result.categories[0].blocks[0].name).toBe('BFS')
+    expect(result.categories[0].blocks[0].snippets.map((snippet) => snippet.title)).toEqual([
+      'bfs',
+      'bfs (2)',
+    ])
+    expect(result.categories[0].blocks[0].snippets.map((snippet) => snippet.type)).toEqual([
+      'cpp',
+      'cpp',
+    ])
+    expect(result.categories[0].blocks[1].snippets.map((snippet) => snippet.type)).toEqual([
+      'python',
+      'text',
+      'latex',
+    ])
+    expect(result.issues).toHaveLength(3)
+    expect(result.issues.map((issue) => issue.path)).toContain('root/Graphs/DFS/image.png')
+    expect(result.issues.map((issue) => issue.path)).toContain('root/Graphs/DFS/empty.py')
   })
 })
 
@@ -120,21 +173,49 @@ describe('Renderers, cover, TOC, and page mapping', () => {
     expect(pyHtml).toContain('def')
   })
 
-  it('generates cover omitting blank optional fields', () => {
+  it('renders the cover title, team, metadata, and members in the requested hierarchy', () => {
     const html = generateCoverHtml({
-      title: 'ICPC Team Reference',
-      teamName: 'Bitwise',
-      university: '',
+      title: 'ICPC <Reference>',
+      teamName: 'Bitwise & Co',
+      university: 'Example University',
       contestName: 'World Finals',
-      members: [{ id: '1', name: 'Ada' }, { id: '2', name: 'Linus' }],
-      coach: '',
+      members: [{ id: '1', name: 'Ada <Lovelace>' }, { id: '2', name: 'Linus' }],
+      coach: 'Coach One',
       createdAt: '2026-12-02',
     })
-    expect(html).toContain('ICPC Team Reference')
-    expect(html).toContain('Bitwise')
-    expect(html).toContain('Ada')
-    expect(html).not.toContain('Institution')
-    expect(html).not.toContain('Coach')
+    expect(html).not.toContain('tm-cover-kicker')
+    expect(html).not.toContain('COMPETITIVE PROGRAMMING REFERENCE')
+    expect(html.indexOf('tm-cover-title')).toBeLessThan(html.indexOf('tm-cover-team'))
+    expect(html.indexOf('tm-cover-team')).toBeLessThan(html.indexOf('Example University'))
+    expect(html).toContain('ICPC &lt;Reference&gt;')
+    expect(html).toContain('Bitwise &amp; Co')
+    expect(html).toContain('Ada &lt;Lovelace&gt;')
+    expect(html).toContain('<span class="tm-cover-member">Ada &lt;Lovelace&gt;</span>')
+    expect(html).toContain('<span class="tm-cover-member">Linus</span>')
+    expect(html).toContain('World Finals')
+    expect(html).toContain('Coach One')
+    expect(html).toContain('2026-12-02')
+    expect(html).not.toContain(' &middot; ')
+  })
+
+  it('omits empty snippet headings and keeps explicitly supplied snippet titles', () => {
+    const { html } = renderContentHtml({
+      blocks: [
+        {
+          id: 'b1',
+          title: 'Algorithms',
+          snippets: [
+            { id: 's1', type: 'cpp', title: '', content: 'int main() {}' },
+            { id: 's2', type: 'python', title: '', content: 'def solve(): pass' },
+            { id: 's3', type: 'cpp', title: 'My implementation', content: 'int solve() {}' },
+          ],
+        },
+      ],
+      categories: [],
+    })
+    expect(html).not.toContain('C++ Implementation')
+    expect(html).not.toContain('Python Implementation')
+    expect(html).toContain('<h4 class="tm-snippet-title">My implementation</h4>')
   })
 
   it('groups TOC by categories, preserves order, handles uncategorized, and maps real page numbers', () => {
@@ -185,10 +266,84 @@ describe('Renderers, cover, TOC, and page mapping', () => {
     )
     expect(css).toContain('size: A4 landscape;')
     expect(css).toContain('--tm-columns: 3;')
+    expect(css).toContain('.tm-toc-groups')
+    expect(css).toContain('column-count: 3;')
     expect(css).toContain('margin: 10mm 9mm;')
     expect(css).toContain('content: none;')
 
     expect(sanitizePdfFilename('ICPC: Reference / 2026?')).toBe('ICPC-Reference-2026.pdf')
     expect(sanitizePdfFilename('')).toBe('CP-Reference-Notebook.pdf')
+  })
+
+  it('uses the selected column count for TOC layout and regenerates page labels for that layout', async () => {
+    const target = { currentPages: [] }
+    target.querySelectorAll = (selector) =>
+      selector === '.pagedjs_page' ? target.currentPages : []
+    const doc = {
+      open: vi.fn(),
+      write: vi.fn(),
+      close: vi.fn(),
+      createElement: () => ({}),
+      head: { appendChild: vi.fn() },
+      getElementById: () => target,
+    }
+    const renderedTocHtml = []
+    class FakePreviewer {
+      async preview(html, styles) {
+        renderedTocHtml.push(html)
+        const css = Object.values(styles[0])[0]
+        const columns = Number(css.match(/--tm-columns:\s*(\d+)/)?.[1])
+        const pageNumber = columns === 3 ? 8 : 3
+        target.currentPages = [
+          {
+            getAttribute: () => String(pageNumber),
+            querySelectorAll: () => [{ getAttribute: () => 'b1' }],
+          },
+        ]
+        return { total: 1 }
+      }
+    }
+    const iframe = {
+      contentDocument: doc,
+      contentWindow: { Paged: { Previewer: FakePreviewer } },
+    }
+    const common = {
+      iframe,
+      notebook: { title: 'Notebook' },
+      categories: [{ id: 'c1', name: 'Graphs' }],
+      blocks: [
+        {
+          id: 'b1',
+          title: 'Breadth First Search',
+          categoryId: 'c1',
+          snippets: [{ id: 's1', type: 'cpp', title: 'BFS', content: 'int bfs() {}' }],
+        },
+      ],
+    }
+
+    const oneColumn = await runPaginatedRender({
+      ...common,
+      documentSettings: { columns: 1, includeCover: false, includeTOC: true },
+    })
+    const threeColumns = await runPaginatedRender({
+      ...common,
+      documentSettings: { columns: 3, includeCover: false, includeTOC: true },
+    })
+
+    expect(oneColumn.pageMap).toEqual({ b1: 3 })
+    expect(threeColumns.pageMap).toEqual({ b1: 8 })
+    expect(renderedTocHtml.some((html) => html.includes('>03</span>'))).toBe(true)
+    expect(renderedTocHtml.some((html) => html.includes('>08</span>'))).toBe(true)
+
+    const settingsCss = buildDocumentStyles({ columns: 1 })
+    expect(settingsCss).toContain('--tm-columns: 1;')
+    const multiColumnHtml = buildDocumentHtml({
+      ...common,
+      documentSettings: { columns: 3, includeCover: false, includeTOC: true },
+      pageMap: { b1: 8 },
+    })
+    expect(multiColumnHtml.html).toContain('Breadth First Search')
+    expect(generateIndexHtml({ blocks: common.blocks, categories: common.categories, pageMap: { b1: 8 } }))
+      .toContain('>08</span>')
   })
 })

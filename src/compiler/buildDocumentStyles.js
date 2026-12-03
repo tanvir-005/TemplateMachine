@@ -71,6 +71,10 @@ export function buildDocumentStyles(rawSettings, notebookTitle = '') {
       column-count: ${settings.columns};
     }
 
+    .tm-toc-groups {
+      column-count: ${settings.columns};
+    }
+
     .tm-cover {
       min-height: ${settings.orientation === 'landscape' ? '155mm' : '235mm'};
     }

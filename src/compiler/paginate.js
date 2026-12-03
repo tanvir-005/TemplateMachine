@@ -164,7 +164,7 @@ export async function runPaginatedRender({
   let pageCount = 0
   let warnings = []
 
-  const maxPasses = settings.includeTOC ? 3 : 1
+  const maxPasses = settings.includeTOC ? 5 : 1
 
   for (let pass = 1; pass <= maxPasses; pass += 1) {
     const built = buildDocumentHtml({

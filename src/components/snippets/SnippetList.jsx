@@ -30,8 +30,8 @@ import { SnippetUploader } from '@/components/snippets/SnippetUploader'
 const DEFAULT_TITLES = {
   text: 'Notes',
   latex: 'Mathematical Formula',
-  cpp: 'C++ Implementation',
-  python: 'Python Implementation',
+  cpp: '',
+  python: '',
 }
 
 export function SnippetList({ block }) {

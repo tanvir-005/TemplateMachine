@@ -86,7 +86,7 @@ export function DocumentSettings({ compact = false }) {
           ]}
         />
         <p className="text-[11px] text-neutral-500">
-          Cover and table of contents remain single-column.
+          The table of contents and content use the selected column count.
         </p>
       </div>
 

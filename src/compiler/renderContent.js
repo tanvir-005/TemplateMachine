@@ -62,10 +62,10 @@ export function renderContentHtml({ blocks, categories }) {
           })
         }
       }
-      const snippetTitle = snippet.title?.trim() || 'Snippet'
+      const snippetTitle = snippet.title?.trim()
       renderedSnippets.push(`
         <article class="tm-snippet ${isLong ? 'tm-snippet-long' : 'tm-snippet-compact'}">
-          <h4 class="tm-snippet-title">${escapeHtml(snippetTitle)}</h4>
+          ${snippetTitle ? `<h4 class="tm-snippet-title">${escapeHtml(snippetTitle)}</h4>` : ''}
           <div class="tm-snippet-body">${html}</div>
         </article>
       `)

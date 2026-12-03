@@ -172,6 +172,7 @@ describe('Workflow D: full document compilation, settings, and PDF export', () =
         const css = buildDocumentStyles({ orientation, columns }, 'Sample')
         expect(css).toContain(`size: A4 ${orientation};`)
         expect(css).toContain(`column-count: ${columns};`)
+        expect(css).toContain(`.tm-toc-groups {\n      column-count: ${columns};`)
       }
     }
   })

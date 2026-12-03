@@ -27,6 +27,7 @@ import { Input } from '@/components/ui/input'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { BlockItem } from '@/components/blocks/BlockItem'
 import { CategoryManagerDialog } from '@/components/blocks/CategoryManagerDialog'
+import { AdvancedImportDialog } from '@/components/blocks/AdvancedImportDialog'
 
 export function BlockList({ onAfterSelect }) {
   const dispatch = useAppDispatch()
@@ -97,6 +98,8 @@ export function BlockList({ onAfterSelect }) {
             </Button>
           </div>
         </div>
+
+        <AdvancedImportDialog />
 
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
