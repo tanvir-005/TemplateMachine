@@ -42,7 +42,7 @@ describe('End-to-end UI workflows', () => {
     expect(dialog).toHaveTextContent(/document layout settings/i)
 
     fireEvent.click(within(dialog).getByRole('button', { name: /Reset Notebook/i }))
-    expect(store.getState().notebook.title).toBe('Competitive Programming Reference')
+    expect(store.getState().notebook.title).toBe('Reference Notebook')
   })
 
   it('Workflow A: creates notebook, manages members, transitions to editor, adds blocks and snippets', () => {

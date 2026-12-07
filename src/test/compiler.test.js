@@ -184,7 +184,7 @@ describe('Renderers, cover, TOC, and page mapping', () => {
       createdAt: '2026-12-02',
     })
     expect(html).not.toContain('tm-cover-kicker')
-    expect(html).not.toContain('COMPETITIVE PROGRAMMING REFERENCE')
+    expect(html).not.toContain('REFERENCE NOTEBOOK')
     expect(html.indexOf('tm-cover-title')).toBeLessThan(html.indexOf('tm-cover-team'))
     expect(html.indexOf('tm-cover-team')).toBeLessThan(html.indexOf('Example University'))
     expect(html).toContain('ICPC &lt;Reference&gt;')

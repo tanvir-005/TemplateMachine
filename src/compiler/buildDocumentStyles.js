@@ -18,7 +18,7 @@ export function buildDocumentStyles(rawSettings, notebookTitle = '') {
   const fonts = FONT_SCALE[settings.fontSize]
   const margins = MARGIN_SCALE[settings.margin]
   const pageRuleSize = `A4 ${settings.orientation}`
-  const safeTitle = escapeHtml(notebookTitle?.trim() || 'Competitive Programming Reference').replace(
+  const safeTitle = escapeHtml(notebookTitle?.trim() || 'Reference Notebook').replace(
     /["\\]/g,
     '',
   )

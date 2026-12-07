@@ -5,7 +5,7 @@ const todayISO = () => new Date().toISOString().slice(0, 10)
 
 export const createInitialNotebookState = () => ({
   id: createId('nb'),
-  title: 'Competitive Programming Reference',
+  title: 'Reference Notebook',
   teamName: '',
   university: '',
   contestName: '',

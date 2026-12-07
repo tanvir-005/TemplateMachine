@@ -1,7 +1,7 @@
 import { escapeHtml } from '@/compiler/renderLatex'
 
 export function generateCoverHtml(notebook) {
-  const title = notebook?.title?.trim() || 'Competitive Programming Reference'
+  const title = notebook?.title?.trim() || 'Reference Notebook'
   const teamName = notebook?.teamName?.trim()
   const university = notebook?.university?.trim()
   const contestName = notebook?.contestName?.trim()
