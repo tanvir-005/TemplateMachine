@@ -1,8 +1,6 @@
-import { useSortable } from '@dnd-kit/sortable'
-import { CSS } from '@dnd-kit/utilities'
-import { Code2, FileText, GripVertical, Sigma, Trash2 } from 'lucide-react'
+import { useDroppable } from '@dnd-kit/core'
+import { Code2, FileText, Sigma, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -26,20 +24,17 @@ const TYPE_META = {
 }
 
 export function SnippetCard({
+  blockId,
   snippet,
   selected,
   onSelect,
   onChange,
   onDeleteRequest,
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
-    id: snippet.id,
+  const { isOver, setNodeRef } = useDroppable({
+    id: `snippet-editor-target:${snippet.id}`,
+    data: { type: 'snippet-target', blockId, snippetId: snippet.id },
   })
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  }
 
   const meta = TYPE_META[snippet.type] || TYPE_META.text
   const TypeIcon = meta.icon
@@ -47,40 +42,23 @@ export function SnippetCard({
   return (
     <section
       ref={setNodeRef}
-      style={style}
       onClick={onSelect}
       aria-label={`Snippet ${snippet.title || 'Untitled'}`}
       className={cn(
         'rounded-lg border bg-white transition-colors',
         selected ? 'border-neutral-400' : 'border-neutral-200',
-        isDragging && 'z-20 opacity-90 shadow-md',
+        isOver && 'ring-2 ring-neutral-400',
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50/70 px-3 py-2 rounded-t-lg">
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <button
-            type="button"
-            aria-label={`Reorder snippet ${snippet.title || 'Untitled'}`}
-            title="Drag to reorder snippet"
-            className="flex h-7 w-5 shrink-0 cursor-grab items-center justify-center rounded text-neutral-400 hover:text-neutral-700 active:cursor-grabbing"
-            {...attributes}
-            {...listeners}
-          >
-            <GripVertical className="h-4 w-4" />
-          </button>
-
           <Badge className={cn('shrink-0 gap-1', meta.badgeClass)}>
             <TypeIcon className="h-3 w-3" />
             <span>{meta.label}</span>
           </Badge>
-
-          <Input
-            aria-label="Snippet title"
-            value={snippet.title}
-            onChange={(e) => onChange({ title: e.target.value })}
-            placeholder="Snippet title..."
-            className="h-8 min-w-[140px] max-w-xs bg-white text-sm font-medium"
-          />
+          <h3 className="min-w-0 truncate text-sm font-medium text-neutral-800">
+            {snippet.title || 'Untitled Snippet'}
+          </h3>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -103,13 +81,7 @@ export function SnippetCard({
             label="Import File"
             variant="ghost"
             size="sm"
-            onImported={({ title, type, content }) =>
-              onChange({
-                title: snippet.title.trim() ? snippet.title : title,
-                type,
-                content,
-              })
-            }
+            onImported={({ type, content }) => onChange({ type, content })}
           />
 
           <Button

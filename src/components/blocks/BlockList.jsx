@@ -1,156 +1,105 @@
 import { useMemo, useState } from 'react'
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-} from '@dnd-kit/core'
-import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Plus, Search, Tag, X } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import {
-  addBlock,
   deleteBlock,
   duplicateBlock,
-  moveBlock,
   selectBlock,
+  selectSnippet,
   setSearchQuery,
+  updateBlock,
+  updateSnippet,
 } from '@/features/blocks/blocksSlice'
+import {
+  addCategory,
+  deleteCategory,
+  normalizeCategoryName,
+  isDuplicateCategoryName,
+  renameCategory,
+  selectCategory,
+} from '@/features/categories/categoriesSlice'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { CategoryTopicGroup } from '@/components/blocks/CategoryTopicGroup'
-import { CategoryManagerDialog } from '@/components/blocks/CategoryManagerDialog'
 import { AdvancedImportDialog } from '@/components/blocks/AdvancedImportDialog'
 
-function getDropPosition(activeRect, overRect) {
-  if (!activeRect || !overRect) return 'after'
-  const activeCenter = activeRect.top + activeRect.height / 2
-  const overCenter = overRect.top + overRect.height / 2
-  return activeCenter < overCenter ? 'before' : 'after'
-}
-
-export function BlockList({ onAfterSelect, treeState }) {
+export function BlockList({ onAfterSelect, onRequestCreateTopic, treeState }) {
   const dispatch = useAppDispatch()
-  const { items: blocks, selectedBlockId, searchQuery } = useAppSelector((state) => state.blocks)
-  const categories = useAppSelector((state) => state.categories.items)
-
-  const [categoryDialogOpen, setCategoryDialogOpen] = useState(false)
-  const [topicToDelete, setTopicToDelete] = useState(null)
+  const { items: blocks, selectedBlockId, selectedSnippetId, searchQuery } =
+    useAppSelector((state) => state.blocks)
+  const { items: categories, selectedCategoryId } = useAppSelector((state) => state.categories)
+  const activeCategoryId =
+    blocks.find((block) => block.id === selectedBlockId)?.categoryId || selectedCategoryId
+  const [newCategoryName, setNewCategoryName] = useState('')
+  const [categoryError, setCategoryError] = useState('')
+  const [categoryEditError, setCategoryEditError] = useState('')
+  const [editingCategoryId, setEditingCategoryId] = useState(null)
+  const [categoryDraft, setCategoryDraft] = useState('')
+  const [editingTopicId, setEditingTopicId] = useState(null)
+  const [topicDraft, setTopicDraft] = useState('')
+  const [pendingDeleteTopicId, setPendingDeleteTopicId] = useState(null)
+  const [pendingDeleteCategoryId, setPendingDeleteCategoryId] = useState(null)
   const [localCollapsedCategoryIds, setLocalCollapsedCategoryIds] = useState(() => new Set())
   const [localExpandedTopicIds, setLocalExpandedTopicIds] = useState(() => new Set())
-  const [dropIndicator, setDropIndicator] = useState(null)
-  const collapsedCategoryIds =
-    treeState?.collapsedCategoryIds ?? localCollapsedCategoryIds
+  const collapsedCategoryIds = treeState?.collapsedCategoryIds ?? localCollapsedCategoryIds
   const setCollapsedCategoryIds =
     treeState?.setCollapsedCategoryIds ?? setLocalCollapsedCategoryIds
   const expandedTopicIds = treeState?.expandedTopicIds ?? localExpandedTopicIds
   const setExpandedTopicIds = treeState?.setExpandedTopicIds ?? setLocalExpandedTopicIds
 
-  const categoryMap = useMemo(
-    () => new Map(categories.map((category) => [category.id, category.name])),
-    [categories],
-  )
-
   const normalizedQuery = searchQuery.trim().toLowerCase()
-  const filteredBlocks = useMemo(() => {
-    if (!normalizedQuery) return blocks
-    return blocks.filter((block) => {
-      const categoryName = (block.categoryId ? categoryMap.get(block.categoryId) : '') || ''
-      return (
-        block.title.toLowerCase().includes(normalizedQuery) ||
-        categoryName.toLowerCase().includes(normalizedQuery)
-      )
-    })
-  }, [blocks, categoryMap, normalizedQuery])
-
-  const groups = useMemo(() => {
-    const result = categories.map((category) => ({
-      categoryId: category.id,
-      droppableId: `category:${category.id}`,
-      name: category.name,
-      items: filteredBlocks.filter((block) => block.categoryId === category.id),
-    }))
-    const uncategorized = filteredBlocks.filter(
-      (block) => !block.categoryId || !categoryMap.has(block.categoryId),
-    )
-
-    if (!normalizedQuery || uncategorized.length > 0) {
-      result.push({
-        categoryId: null,
-        droppableId: 'category:uncategorized',
-        name: 'Uncategorized',
-        items: uncategorized,
-      })
-    }
-
-    return normalizedQuery ? result.filter((group) => group.items.length > 0) : result
-  }, [categories, categoryMap, filteredBlocks, normalizedQuery])
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  const groups = useMemo(
+    () =>
+      categories
+        .map((category) => ({
+          categoryId: category.id,
+          name: category.name,
+          items: blocks.filter((block) => {
+            if (block.categoryId !== category.id) return false
+            if (!normalizedQuery) return true
+            const categoryMatch = category.name.toLowerCase().includes(normalizedQuery)
+            const topicMatch = block.title.toLowerCase().includes(normalizedQuery)
+            const snippetMatch = block.snippets.some((snippet) =>
+              snippet.title.toLowerCase().includes(normalizedQuery),
+            )
+            return categoryMatch || topicMatch || snippetMatch
+          }),
+        }))
+        .filter((group) => !normalizedQuery || group.items.length > 0),
+    [blocks, categories, normalizedQuery],
   )
 
-  const handleDragOver = (event) => {
-    const { active, over } = event
-    if (!active || !over || String(over.id).startsWith('category:')) {
-      setDropIndicator(null)
+  const handleAddCategory = (event) => {
+    event.preventDefault()
+    const name = normalizeCategoryName(newCategoryName)
+    if (!name) {
+      setCategoryError('Enter a category name.')
       return
     }
-    const position = getDropPosition(
-      active.rect.current.translated || active.rect.current.initial,
-      over.rect,
-    )
-    setDropIndicator({ id: String(over.id), position })
-  }
-
-  const handleDragEnd = (event) => {
-    setDropIndicator(null)
-    const { active, over } = event
-    if (!over || active.id === over.id) return
-
-    const targetBlock = blocks.find((block) => block.id === over.id)
-    if (targetBlock) {
-      const position =
-        dropIndicator?.id === targetBlock.id
-          ? dropIndicator.position
-          : getDropPosition(
-              active.rect.current.translated || active.rect.current.initial,
-              over.rect,
-            )
-      dispatch(
-        moveBlock({
-          activeId: active.id,
-          overId: targetBlock.id,
-          categoryId: targetBlock.categoryId,
-          position,
-        }),
-      )
+    if (isDuplicateCategoryName(categories, name)) {
+      setCategoryError('A category with this name already exists.')
       return
     }
-
-    const targetGroup = groups.find((group) => group.droppableId === over.id)
-    if (targetGroup) {
-      dispatch(moveBlock({ activeId: active.id, categoryId: targetGroup.categoryId }))
-    }
-  }
-
-  const handleCreateTopic = () => {
-    dispatch(addBlock({ title: `Topic ${blocks.length + 1}` }))
+    dispatch(selectBlock(null))
+    dispatch(addCategory(name))
+    setNewCategoryName('')
+    setCategoryError('')
     onAfterSelect?.()
+  }
+
+  const handleAddTopic = () => {
+    if (!activeCategoryId || !categories.some((category) => category.id === activeCategoryId)) {
+      return
+    }
+    onRequestCreateTopic?.(activeCategoryId)
   }
 
   const toggleCategory = (categoryId) => {
     setCollapsedCategoryIds((current) => {
       const next = new Set(current)
-      if (next.has(categoryId)) {
-        next.delete(categoryId)
-      } else {
-        next.add(categoryId)
-      }
+      if (next.has(categoryId)) next.delete(categoryId)
+      else next.add(categoryId)
       return next
     })
   }
@@ -158,55 +107,108 @@ export function BlockList({ onAfterSelect, treeState }) {
   const toggleTopic = (topicId) => {
     setExpandedTopicIds((current) => {
       const next = new Set(current)
-      if (next.has(topicId)) {
-        next.delete(topicId)
-      } else {
-        next.add(topicId)
-      }
+      if (next.has(topicId)) next.delete(topicId)
+      else next.add(topicId)
       return next
     })
   }
 
+  const handleSelectCategory = (categoryId) => {
+    dispatch(selectBlock(null))
+    dispatch(selectCategory(categoryId))
+    onAfterSelect?.()
+  }
+
+  const startCategoryRename = (category) => {
+    setEditingCategoryId(category.id)
+    setCategoryDraft(category.name)
+    setCategoryEditError('')
+  }
+
+  const saveCategoryRename = (categoryId) => {
+    const name = normalizeCategoryName(categoryDraft)
+    if (!name) {
+      setCategoryEditError('Enter a category name.')
+      return
+    }
+    if (isDuplicateCategoryName(categories, name, categoryId)) {
+      setCategoryEditError('A category with this name already exists.')
+      return
+    }
+    dispatch(renameCategory({ id: categoryId, name }))
+    setEditingCategoryId(null)
+    setCategoryEditError('')
+  }
+
+  const startTopicRename = (block) => {
+    setEditingTopicId(block.id)
+    setTopicDraft(block.title)
+  }
+
+  const handleSelectTopic = (blockId) => {
+    const block = blocks.find((item) => item.id === blockId)
+    if (!block) return
+    dispatch(selectCategory(block.categoryId))
+    dispatch(selectBlock(blockId))
+    onAfterSelect?.()
+  }
+
+  const pendingCategory = categories.find((category) => category.id === pendingDeleteCategoryId)
+  const pendingTopics = blocks.filter((block) => block.categoryId === pendingDeleteCategoryId)
+  const pendingTopic = blocks.find((block) => block.id === pendingDeleteTopicId)
+
   return (
     <div className="flex h-full flex-col bg-white">
       <div className="space-y-2.5 border-b border-neutral-200 p-3">
-        <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-            Topics ({blocks.length})
-          </span>
-          <div className="grid grid-cols-2 gap-1.5">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setCategoryDialogOpen(true)}
-              title="Manage categories"
-              className="min-w-0 w-full gap-1 px-1.5"
-            >
-              <Tag className="h-3.5 w-3.5 shrink-0" />
-              <span className="min-w-0 truncate text-xs">Categories</span>
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              onClick={handleCreateTopic}
-              className="min-w-0 w-full gap-1 px-1.5"
-            >
-              <Plus className="h-3.5 w-3.5 shrink-0" />
-              <span className="min-w-0 truncate">Add Topic</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+            <Tag className="h-3.5 w-3.5" />
+            <span>Categories</span>
+          </div>
+          <span className="text-[11px] text-neutral-400">{categories.length}</span>
+        </div>
+
+        <form onSubmit={handleAddCategory} className="space-y-1">
+          <div className="flex gap-1.5">
+            <Input
+              aria-label="New category name"
+              value={newCategoryName}
+              onChange={(event) => {
+                setNewCategoryName(event.target.value)
+                if (categoryError) setCategoryError('')
+              }}
+              placeholder="Category name..."
+              className="h-8 min-w-0 text-xs"
+            />
+            <Button type="submit" size="sm" aria-label="Add category" title="Add category">
+              <Plus className="h-3.5 w-3.5" />
+              <span className="whitespace-nowrap text-[10px]">Add Category</span>
             </Button>
           </div>
-        </div>
+          {categoryError && <p className="text-xs text-red-600">{categoryError}</p>}
+        </form>
+
+        <Button
+          type="button"
+          size="sm"
+          className="w-full justify-start"
+          onClick={handleAddTopic}
+          disabled={!activeCategoryId}
+          title={activeCategoryId ? 'Add a topic to the selected category' : 'Select a category first'}
+        >
+          <Plus className="h-3.5 w-3.5" />
+          Add Topic
+        </Button>
 
         <AdvancedImportDialog />
 
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
           <Input
-            aria-label="Search topics"
+            aria-label="Search categories, topics, and snippets"
             value={searchQuery}
             onChange={(event) => dispatch(setSearchQuery(event.target.value))}
-            placeholder="Search topics or categories..."
+            placeholder="Search tree..."
             className="h-8 pl-8 pr-7 text-xs"
           />
           {searchQuery && (
@@ -214,7 +216,7 @@ export function BlockList({ onAfterSelect, treeState }) {
               type="button"
               aria-label="Clear search"
               onClick={() => dispatch(setSearchQuery(''))}
-              className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-neutral-400 hover:text-neutral-700"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -223,76 +225,110 @@ export function BlockList({ onAfterSelect, treeState }) {
       </div>
 
       <div className="flex-1 space-y-2 overflow-y-auto p-2">
-        {blocks.length === 0 && categories.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-neutral-200 bg-neutral-50/70 p-4 text-center">
-            <p className="text-xs text-neutral-500">No topics yet.</p>
-            <Button type="button" size="sm" className="mt-2.5" onClick={handleCreateTopic}>
-              <Plus className="h-3.5 w-3.5" />
-              New Topic
-            </Button>
-          </div>
-        ) : normalizedQuery && filteredBlocks.length === 0 ? (
-          <div className="p-4 text-center text-xs text-neutral-500">
-            No topics match &ldquo;{searchQuery}&rdquo;.
-          </div>
+        {groups.length === 0 ? (
+          <p className="p-4 text-center text-xs text-neutral-500">
+            {normalizedQuery ? `No results for “${searchQuery}”.` : 'Add a category to get started.'}
+          </p>
         ) : (
-          <>
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragStart={() => setDropIndicator(null)}
-              onDragOver={handleDragOver}
-              onDragEnd={handleDragEnd}
-              onDragCancel={() => setDropIndicator(null)}
-            >
-              <div className="space-y-2">
-                {groups.map((group) => (
-                  <CategoryTopicGroup
-                    key={group.droppableId}
-                    group={group}
-                    collapsed={
-                      !normalizedQuery && collapsedCategoryIds.has(group.categoryId)
-                    }
-                    expandedTopicIds={expandedTopicIds}
-                    selectedBlockId={selectedBlockId}
-                    dragDisabled={Boolean(normalizedQuery)}
-                    dropIndicator={dropIndicator}
-                    onToggleCategory={toggleCategory}
-                    onToggleTopic={toggleTopic}
-                    onSelectTopic={(id) => {
-                      dispatch(selectBlock(id))
-                      onAfterSelect?.()
-                    }}
-                    onDuplicateTopic={(id) => dispatch(duplicateBlock(id))}
-                    onDeleteTopic={setTopicToDelete}
-                  />
-                ))}
-              </div>
-            </DndContext>
-            {blocks.length === 0 && (
-              <p className="px-2 py-3 text-center text-xs text-neutral-500">
-                No topics yet. Add a topic or import a folder to get started.
-              </p>
-            )}
-          </>
+          groups.map((group) => {
+            const category = categories.find((item) => item.id === group.categoryId)
+            const editingCategory = editingCategoryId === group.categoryId
+            return (
+              <CategoryTopicGroup
+                key={group.categoryId}
+                group={group}
+                collapsed={!normalizedQuery && collapsedCategoryIds.has(group.categoryId)}
+                selected={activeCategoryId === group.categoryId}
+                selectedBlockId={selectedBlockId}
+                selectedSnippetId={selectedSnippetId}
+                expandedTopicIds={expandedTopicIds}
+                dragDisabled={Boolean(normalizedQuery)}
+                editingCategory={editingCategory}
+                categoryDraft={categoryDraft}
+                categoryError={categoryEditError}
+                onCategoryDraftChange={setCategoryDraft}
+                onSaveCategory={() => saveCategoryRename(group.categoryId)}
+                onCancelCategory={() => {
+                  setEditingCategoryId(null)
+                  setCategoryEditError('')
+                }}
+                onRenameCategory={() => startCategoryRename(category)}
+                onDeleteCategory={() => setPendingDeleteCategoryId(group.categoryId)}
+                topicEditingId={editingTopicId}
+                topicDraft={topicDraft}
+                onTopicDraftChange={setTopicDraft}
+                onSaveTopic={(blockId) => {
+                  dispatch(updateBlock({ id: blockId, title: topicDraft }))
+                  setEditingTopicId(null)
+                }}
+                onCancelTopic={() => setEditingTopicId(null)}
+                onRenameTopic={startTopicRename}
+                onDeleteTopic={(block) => setPendingDeleteTopicId(block.id)}
+                onDuplicateTopic={(blockId) => dispatch(duplicateBlock(blockId))}
+                onToggleCategory={() => toggleCategory(group.categoryId)}
+                onSelectCategory={() => handleSelectCategory(group.categoryId)}
+                onToggleTopic={toggleTopic}
+                onSelectTopic={handleSelectTopic}
+                onSelectSnippet={(blockId, snippetId) => {
+                  const block = blocks.find((item) => item.id === blockId)
+                  if (block) {
+                    dispatch(selectCategory(block.categoryId))
+                    dispatch(selectBlock(blockId))
+                  }
+                  dispatch(selectSnippet(snippetId))
+                  onAfterSelect?.()
+                }}
+                onRenameSnippet={(blockId, snippetId, title) =>
+                  dispatch(updateSnippet({ blockId, snippetId, title }))
+                }
+              />
+            )
+          })
         )}
       </div>
 
-      <CategoryManagerDialog open={categoryDialogOpen} onOpenChange={setCategoryDialogOpen} />
-
       <ConfirmDialog
-        open={Boolean(topicToDelete)}
+        open={Boolean(pendingTopic)}
         onOpenChange={(open) => {
-          if (!open) setTopicToDelete(null)
+          if (!open) setPendingDeleteTopicId(null)
         }}
-        title={`Delete topic "${topicToDelete?.title || 'Untitled Topic'}"?`}
-        description="This topic and all of its snippets will be permanently removed from this session."
+        title={`Delete topic "${pendingTopic?.title || 'Untitled Topic'}"?`}
+        description="This topic and all its snippets will be permanently deleted."
         confirmLabel="Delete Topic"
         onConfirm={() => {
-          if (topicToDelete) {
-            dispatch(deleteBlock(topicToDelete.id))
-            setTopicToDelete(null)
-          }
+          if (pendingTopic) dispatch(deleteBlock(pendingTopic.id))
+          setPendingDeleteTopicId(null)
+        }}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingCategory)}
+        onOpenChange={(open) => {
+          if (!open) setPendingDeleteCategoryId(null)
+        }}
+        title={`Delete category "${pendingCategory?.name ?? ''}"?`}
+        description="This permanently deletes the category, all listed topics, and every snippet inside them."
+        details={
+          pendingTopics.length > 0 ? (
+            <ul className="max-h-40 list-disc space-y-1 overflow-y-auto pl-5 text-sm text-neutral-700">
+              {pendingTopics.map((topic) => (
+                <li key={topic.id}>
+                  <span className="font-medium">{topic.title || 'Untitled Topic'}</span>
+                  <span className="text-neutral-500">
+                    {' '}
+                    — {topic.snippets.length} {topic.snippets.length === 1 ? 'snippet' : 'snippets'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-neutral-600">This category contains no topics.</p>
+          )
+        }
+        confirmLabel="Delete Category & Topics"
+        onConfirm={() => {
+          if (pendingCategory) dispatch(deleteCategory(pendingCategory.id))
+          setPendingDeleteCategoryId(null)
         }}
       />
     </div>

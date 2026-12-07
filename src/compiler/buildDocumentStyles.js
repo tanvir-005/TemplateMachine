@@ -1,6 +1,18 @@
 import baseDocumentCss from '@/templates/document.css?raw'
 import { sanitizeDocumentSettings } from '@/features/document/documentSlice'
-import { escapeHtml } from '@/compiler/renderLatex'
+
+function escapeCssString(value) {
+  return Array.from(String(value ?? ''))
+    .map((char) => {
+      const codePoint = char.codePointAt(0)
+      if (codePoint === 0) return '\\fffd '
+      if (codePoint <= 0x1f || codePoint === 0x7f || '"\\<>'.includes(char)) {
+        return `\\${codePoint.toString(16)} `
+      }
+      return char
+    })
+    .join('')
+}
 
 const FONT_SCALE = {
   small: { body: '8.2pt', code: '7.1pt' },
@@ -13,21 +25,18 @@ const MARGIN_SCALE = {
   compact: { y: '10mm', x: '9mm' },
 }
 
-export function buildDocumentStyles(rawSettings, notebookTitle = '') {
+export function buildDocumentStyles(rawSettings, teamName = '') {
   const settings = sanitizeDocumentSettings(rawSettings)
   const fonts = FONT_SCALE[settings.fontSize]
   const margins = MARGIN_SCALE[settings.margin]
   const pageRuleSize = `A4 ${settings.orientation}`
-  const safeTitle = escapeHtml(notebookTitle?.trim() || 'Reference Notebook').replace(
-    /["\\]/g,
-    '',
-  )
+  const safeTeamName = escapeCssString(teamName?.trim())
 
   const pageNumberRules = settings.pageNumbers
     ? `
       @page {
         @bottom-left {
-          content: "${safeTitle}";
+          content: "${safeTeamName}";
           font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
           font-size: 7.5pt;
           color: #6b7280;

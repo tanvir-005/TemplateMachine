@@ -1,23 +1,10 @@
 import { useState } from 'react'
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-} from '@dnd-kit/core'
-import {
-  SortableContext,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable'
+import { useDroppable } from '@dnd-kit/core'
 import { Code2, FileText, Plus, Sigma } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import {
   addSnippet,
   deleteSnippet,
-  reorderSnippets,
   selectSnippet,
   updateSnippet,
 } from '@/features/blocks/blocksSlice'
@@ -38,24 +25,10 @@ export function SnippetList({ block }) {
   const dispatch = useAppDispatch()
   const selectedSnippetId = useAppSelector((state) => state.blocks.selectedSnippetId)
   const [snippetToDelete, setSnippetToDelete] = useState(null)
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  )
-
-  const handleDragEnd = (event) => {
-    const { active, over } = event
-    if (over && active.id !== over.id) {
-      dispatch(
-        reorderSnippets({
-          blockId: block.id,
-          activeId: active.id,
-          overId: over.id,
-        }),
-      )
-    }
-  }
+  const { setNodeRef, isOver } = useDroppable({
+    id: `topic-editor-target:${block.id}`,
+    data: { type: 'topic-target', blockId: block.id },
+  })
 
   const handleAddSnippet = (type) => {
     dispatch(
@@ -82,7 +55,10 @@ export function SnippetList({ block }) {
   const isLastSnippet = block.snippets.length <= 1
 
   return (
-    <div className="space-y-4">
+    <div
+      ref={setNodeRef}
+      className={`space-y-4 rounded-lg transition-shadow ${isOver ? 'ring-2 ring-neutral-300' : ''}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <Button type="button" size="sm" variant="outline" onClick={() => handleAddSnippet('cpp')}>
@@ -134,37 +110,27 @@ export function SnippetList({ block }) {
           onAction={() => handleAddSnippet('cpp')}
         />
       ) : (
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragEnd={handleDragEnd}
-        >
-          <SortableContext
-            items={block.snippets.map((s) => s.id)}
-            strategy={verticalListSortingStrategy}
-          >
-            <div className="space-y-4">
-              {block.snippets.map((snippet) => (
-                <SnippetCard
-                  key={snippet.id}
-                  snippet={snippet}
-                  selected={snippet.id === selectedSnippetId}
-                  onSelect={() => dispatch(selectSnippet(snippet.id))}
-                  onChange={(patch) =>
-                    dispatch(
-                      updateSnippet({
-                        blockId: block.id,
-                        snippetId: snippet.id,
-                        ...patch,
-                      }),
-                    )
-                  }
-                  onDeleteRequest={(snip) => setSnippetToDelete(snip)}
-                />
-              ))}
-            </div>
-          </SortableContext>
-        </DndContext>
+        <div className="space-y-4">
+          {block.snippets.map((snippet) => (
+            <SnippetCard
+              key={snippet.id}
+              blockId={block.id}
+              snippet={snippet}
+              selected={snippet.id === selectedSnippetId}
+              onSelect={() => dispatch(selectSnippet(snippet.id))}
+              onChange={(patch) =>
+                dispatch(
+                  updateSnippet({
+                    blockId: block.id,
+                    snippetId: snippet.id,
+                    ...patch,
+                  }),
+                )
+              }
+              onDeleteRequest={(snip) => setSnippetToDelete(snip)}
+            />
+          ))}
+        </div>
       )}
 
       <ConfirmDialog

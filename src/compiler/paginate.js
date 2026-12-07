@@ -156,7 +156,7 @@ export async function runPaginatedRender({
   }
 
   const settings = sanitizeDocumentSettings(documentSettings)
-  const cssContent = buildDocumentStyles(settings, notebook?.title)
+  const cssContent = buildDocumentStyles(settings, notebook?.teamName)
   const katexCss = getKatexCssForIframe()
   const docTitle = notebook?.title?.trim() || 'CP-Reference-Notebook'
 

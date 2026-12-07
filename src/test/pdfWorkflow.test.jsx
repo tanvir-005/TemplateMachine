@@ -177,6 +177,14 @@ describe('Workflow D: full document compilation, settings, and PDF export', () =
     }
   })
 
+  it('uses the team name in the page footer and safely escapes CSS string characters', () => {
+    const css = buildDocumentStyles({ pageNumbers: true }, 'Runtime "Terror" </style>')
+
+    expect(css).toContain('Runtime \\22 Terror\\22')
+    expect(css).toContain('\\3c /style\\3e ')
+    expect(css).not.toContain('Reference Notebook')
+  })
+
   it('detects TOC page map convergence cleanly', () => {
     expect(mapsEqual({ b1: 3, b2: 4 }, { b1: 3, b2: 4 })).toBe(true)
     expect(mapsEqual({ b1: 3, b2: 4 }, { b1: 4, b2: 5 })).toBe(false)

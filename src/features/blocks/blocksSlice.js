@@ -33,20 +33,21 @@ const blocksSlice = createSlice({
     addBlock: {
       reducer(state, action) {
         const { id, title, categoryId, initialSnippet, initialSnippets } = action.payload
+        if (typeof categoryId !== 'string' || !categoryId) return
         const snippets = Array.isArray(initialSnippets)
           ? initialSnippets.map(createDefaultSnippet)
           : [createDefaultSnippet(initialSnippet)]
         const block = {
           id,
           title: String(title || 'Untitled Topic').trim() || 'Untitled Topic',
-          categoryId: categoryId || null,
+          categoryId,
           snippets,
         }
         state.items.push(block)
         state.selectedBlockId = block.id
         state.selectedSnippetId = snippets[0]?.id ?? null
       },
-      prepare({ title = 'Untitled Topic', categoryId = null, initialSnippet, initialSnippets } = {}) {
+      prepare({ title = 'Untitled Topic', categoryId, initialSnippet, initialSnippets } = {}) {
         return {
           payload: {
             id: createId('blk'),
@@ -79,15 +80,15 @@ const blocksSlice = createSlice({
       if (typeof title === 'string') {
         block.title = title
       }
-      if (categoryId !== undefined) {
-        block.categoryId = categoryId || null
+      if (typeof categoryId === 'string' && categoryId) {
+        block.categoryId = categoryId
       }
     },
     assignBlockCategory(state, action) {
       const { blockId, categoryId } = action.payload
       const block = state.items.find((b) => b.id === blockId)
-      if (block) {
-        block.categoryId = categoryId || null
+      if (block && typeof categoryId === 'string' && categoryId) {
+        block.categoryId = categoryId
       }
     },
     duplicateBlock(state, action) {
@@ -131,6 +132,7 @@ const blocksSlice = createSlice({
     moveBlock(state, action) {
       const { activeId, overId, categoryId, position = 'after' } = action.payload
       if (!activeId || activeId === overId) return
+      if (categoryId !== undefined && (typeof categoryId !== 'string' || !categoryId)) return
 
       const oldIndex = state.items.findIndex((block) => block.id === activeId)
       if (oldIndex === -1) return
@@ -157,6 +159,78 @@ const blocksSlice = createSlice({
       }
 
       state.items.splice(insertIndex, 0, movingBlock)
+    },
+    moveSnippet: {
+      reducer(state, action) {
+        const {
+          sourceBlockId,
+          snippetId,
+          targetBlockId,
+          targetCategoryId,
+          overSnippetId,
+          position = 'after',
+          createdBlockId,
+        } = action.payload
+        const source = state.items.find((block) => block.id === sourceBlockId)
+        const sourceIndex =
+          source?.snippets.findIndex((snippet) => snippet.id === snippetId) ?? -1
+        if (!source || sourceIndex < 0) return
+
+        if (targetBlockId === sourceBlockId) {
+          const targetIndex = source.snippets.findIndex(
+            (snippet) => snippet.id === overSnippetId,
+          )
+          if (targetIndex < 0 || targetIndex === sourceIndex) return
+          const [snippet] = source.snippets.splice(sourceIndex, 1)
+          const adjustedTargetIndex = source.snippets.findIndex(
+            (item) => item.id === overSnippetId,
+          )
+          source.snippets.splice(
+            adjustedTargetIndex + (position === 'after' ? 1 : 0),
+            0,
+            snippet,
+          )
+          return
+        }
+
+        const [snippet] = source.snippets.splice(sourceIndex, 1)
+        const target = state.items.find((block) => block.id === targetBlockId)
+        if (target) {
+          const targetIndex = target.snippets.findIndex(
+            (item) => item.id === overSnippetId,
+          )
+          const insertIndex =
+            targetIndex < 0 ? target.snippets.length : targetIndex + (position === 'after' ? 1 : 0)
+          target.snippets.splice(insertIndex, 0, snippet)
+          return
+        }
+
+        if (typeof targetCategoryId !== 'string' || !targetCategoryId || !createdBlockId) {
+          source.snippets.splice(sourceIndex, 0, snippet)
+          return
+        }
+        if (state.items.some((block) => block.categoryId === targetCategoryId)) {
+          source.snippets.splice(sourceIndex, 0, snippet)
+          return
+        }
+
+        state.items.push({
+          id: createdBlockId,
+          title: 'Untitled Topic',
+          categoryId: targetCategoryId,
+          snippets: [snippet],
+        })
+        state.selectedBlockId = createdBlockId
+        state.selectedSnippetId = snippet.id
+      },
+      prepare(payload) {
+        return {
+          payload: {
+            ...payload,
+            createdBlockId: createId('blk'),
+          },
+        }
+      },
     },
     setSearchQuery(state, action) {
       state.searchQuery = String(action.payload ?? '')
@@ -221,10 +295,13 @@ const blocksSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(deleteCategory, (state, action) => {
       const categoryId = action.payload
-      for (const block of state.items) {
-        if (block.categoryId === categoryId) {
-          block.categoryId = null
-        }
+      const deletedSelectedBlock = state.items.some(
+        (block) => block.categoryId === categoryId && block.id === state.selectedBlockId,
+      )
+      state.items = state.items.filter((block) => block.categoryId !== categoryId)
+      if (deletedSelectedBlock) {
+        state.selectedBlockId = null
+        state.selectedSnippetId = null
       }
     })
     builder.addCase(resetNotebook, () => initialState)
@@ -241,6 +318,7 @@ export const {
   deleteBlock,
   reorderBlocks,
   moveBlock,
+  moveSnippet,
   setSearchQuery,
   addSnippet,
   updateSnippet,

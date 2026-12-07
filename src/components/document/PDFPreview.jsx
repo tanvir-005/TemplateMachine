@@ -164,27 +164,38 @@ export function PDFPreview() {
                 </div>
               ))}
 
-              {validation.warnings.map((warn, idx) => (
-                <div
-                  key={`warn-${idx}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
-                >
-                  <div className="flex items-center gap-2">
+              {validation.warnings.length > 0 && (
+                <details className="rounded-lg border border-amber-200 bg-amber-50 text-xs text-amber-900">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
                     <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
-                    <span>{warn.message}</span>
+                    <span>
+                      {validation.warnings.length} warning
+                      {validation.warnings.length === 1 ? '' : 's'}
+                    </span>
+                    <span className="ml-auto text-amber-800">Show details</span>
+                  </summary>
+                  <div className="max-h-40 space-y-2 overflow-y-auto border-t border-amber-200 p-2">
+                    {validation.warnings.map((warn, idx) => (
+                      <div
+                        key={`warn-${idx}`}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-white/70 px-2 py-1.5"
+                      >
+                        <span>{warn.message}</span>
+                        {warn.blockId && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleGoFixBlock(warn.blockId)}
+                          >
+                            Inspect Topic
+                          </Button>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                  {warn.blockId && (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleGoFixBlock(warn.blockId)}
-                    >
-                      Inspect Topic
-                    </Button>
-                  )}
-                </div>
-              ))}
+                </details>
+              )}
 
               {renderError && (
                 <div

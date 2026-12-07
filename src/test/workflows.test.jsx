@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { DndContext } from '@dnd-kit/core'
 import { Provider } from 'react-redux'
 import { createAppStore } from '@/app/store'
 import { addBlock, addSnippet } from '@/features/blocks/blocksSlice'
@@ -28,6 +29,15 @@ function renderAppWithStore() {
     </Provider>,
   )
   return { store, ...utils }
+}
+
+function createTopicFrom(button, title) {
+  fireEvent.click(button)
+  const dialog = screen.getByRole('dialog')
+  fireEvent.change(within(dialog).getByLabelText(/Topic name/i), {
+    target: { value: title },
+  })
+  fireEvent.click(within(dialog).getByRole('button', { name: /Create Topic/i }))
 }
 
 describe('End-to-end UI workflows', () => {
@@ -67,9 +77,21 @@ describe('End-to-end UI workflows', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
     expect(store.getState().notebook.activeView).toBe('editor')
 
-    // Create first topic
-    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
+    // The sidebar and category view both ask for a topic name before creating it.
+    const sidebarAddTopic = screen.getAllByRole('button', { name: /Add Topic/i })[0]
+    fireEvent.click(sidebarAddTopic)
+    const createDialog = screen.getByRole('dialog')
+    fireEvent.click(within(createDialog).getByRole('button', { name: /Create Topic/i }))
+    expect(within(createDialog).getByRole('alert')).toHaveTextContent(/Enter a topic name/i)
+    fireEvent.change(within(createDialog).getByLabelText(/Topic name/i), {
+      target: { value: 'Binary Search' },
+    })
+    fireEvent.click(within(createDialog).getByRole('button', { name: /Create Topic/i }))
     expect(store.getState().blocks.items).toHaveLength(1)
+    expect(store.getState().blocks.items[0].title).toBe('Binary Search')
+    expect(store.getState().blocks.items[0].categoryId).toBe(
+      store.getState().categories.items[0].id,
+    )
 
     // Add a Python snippet
     fireEvent.click(screen.getByRole('button', { name: /^Python$/i }))
@@ -79,7 +101,7 @@ describe('End-to-end UI workflows', () => {
   it('Workflow B: uploads C++, Python, TXT, and TEX files and rejects unsupported extensions', async () => {
     const { store } = renderAppWithStore()
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
+    createTopicFrom(screen.getAllByRole('button', { name: /Add Topic/i })[0], 'File Imports')
 
     const uploadInputs = screen.getAllByLabelText(/Upload snippet file/i)
     const mainUploader = uploadInputs[0]
@@ -131,34 +153,44 @@ describe('End-to-end UI workflows', () => {
     })
   })
 
-  it('Workflow C: manages categories via dialog and preserves blocks on category delete', async () => {
+  it('Workflow C: creates categories in the tree and confirms cascading category deletion', async () => {
     const { store } = renderAppWithStore()
     fireEvent.click(screen.getByRole('button', { name: /Continue to Editor/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Create First Topic/i }))
 
-    // Open Categories manager
-    fireEvent.click(screen.getByRole('button', { name: /Categories/i }))
     const catInput = screen.getByLabelText(/New category name/i)
     fireEvent.change(catInput, { target: { value: 'Graph Theory' } })
-    fireEvent.click(screen.getByRole('button', { name: /^Add$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Add category/i }))
 
-    expect(store.getState().categories.items).toHaveLength(1)
-    const catId = store.getState().categories.items[0].id
+    expect(store.getState().categories.items).toHaveLength(2)
+    const catId = store.getState().categories.items.find(
+      (category) => category.name === 'Graph Theory',
+    ).id
+    createTopicFrom(screen.getAllByRole('button', { name: /Add Topic/i })[1], 'Dijkstra')
+    expect(store.getState().blocks.items[0].categoryId).toBe(catId)
+    expect(store.getState().blocks.items[0].title).toBe('Dijkstra')
 
     // Rename category
     fireEvent.click(screen.getByRole('button', { name: /Rename Graph Theory/i }))
     const renameInput = screen.getByLabelText(/Rename category/i)
     fireEvent.change(renameInput, { target: { value: 'Shortest Paths' } })
     fireEvent.click(screen.getByRole('button', { name: /Save category name/i }))
-    expect(store.getState().categories.items[0].name).toBe('Shortest Paths')
+    expect(store.getState().categories.items.find((category) => category.id === catId).name).toBe(
+      'Shortest Paths',
+    )
 
-    // Delete category and confirm
+    // Confirm details, cancellation, and cascading deletion.
+    fireEvent.click(screen.getByRole('button', { name: /Delete Shortest Paths/i }))
+    const deleteDialog = screen.getByRole('dialog')
+    expect(deleteDialog).toHaveTextContent(/Dijkstra.*1 snippet/i)
+    fireEvent.click(within(deleteDialog).getByRole('button', { name: /Cancel/i }))
+    expect(store.getState().blocks.items).toHaveLength(1)
+
     fireEvent.click(screen.getByRole('button', { name: /Delete Shortest Paths/i }))
     fireEvent.click(screen.getByRole('button', { name: /Delete Category/i }))
 
-    expect(store.getState().categories.items).toHaveLength(0)
-    expect(store.getState().blocks.items).toHaveLength(1)
-    expect(store.getState().blocks.items[0].categoryId).toBeNull()
+    expect(store.getState().categories.items).toHaveLength(1)
+    expect(store.getState().categories.items[0].name).toBe('Basic')
+    expect(store.getState().blocks.items).toHaveLength(0)
     expect(catId).toBeTruthy()
   })
 
@@ -166,7 +198,9 @@ describe('End-to-end UI workflows', () => {
     const store = createAppStore()
     render(
       <Provider store={store}>
-        <BlockList />
+        <DndContext>
+          <BlockList />
+        </DndContext>
       </Provider>,
     )
 
@@ -191,17 +225,21 @@ describe('End-to-end UI workflows', () => {
     }
     fireEvent.change(folderInput, { target: { files: [file] } })
 
-    expect(screen.getByRole('status')).toHaveTextContent(/Reading and checking files/i)
-    expect(store.getState().categories.items).toHaveLength(0)
+    expect(screen.getAllByRole('status').some((status) =>
+      status.textContent.match(/Reading and checking files/i),
+    )).toBe(true)
+    expect(store.getState().categories.items.map((category) => category.name)).toEqual(['Basic'])
     expect(store.getState().blocks.items).toHaveLength(0)
 
-    await screen.findByText('Topics')
+    await screen.findByText('Snippets (files)')
     expect(screen.getAllByText('Categories').length).toBeGreaterThan(0)
-    expect(screen.getByText('Snippets (files)')).toBeInTheDocument()
-    expect(store.getState().categories.items).toHaveLength(0)
+    expect(store.getState().categories.items.map((category) => category.name)).toEqual(['Basic'])
 
     fireEvent.click(screen.getByRole('button', { name: /Import Files/i }))
-    expect(store.getState().categories.items.map((category) => category.name)).toEqual(['Graphs'])
+    expect(store.getState().categories.items.map((category) => category.name)).toEqual([
+      'Basic',
+      'Graphs',
+    ])
     expect(store.getState().blocks.items).toHaveLength(1)
     expect(store.getState().blocks.items[0].title).toBe('Traversal')
     expect(store.getState().blocks.items[0].snippets).toEqual([
@@ -213,7 +251,9 @@ describe('End-to-end UI workflows', () => {
   it('supports collapsing categories, expanding topic details, and selecting a topic', () => {
     const store = createAppStore()
     store.dispatch(addCategory('Graph Theory'))
-    const categoryId = store.getState().categories.items[0].id
+    const categoryId = store.getState().categories.items.find(
+      (category) => category.name === 'Graph Theory',
+    ).id
     store.dispatch(addBlock({ title: 'Breadth First Search', categoryId }))
     const firstTopicId = store.getState().blocks.items[0].id
     store.dispatch(
@@ -228,7 +268,9 @@ describe('End-to-end UI workflows', () => {
 
     render(
       <Provider store={store}>
-        <BlockList />
+        <DndContext>
+          <BlockList />
+        </DndContext>
       </Provider>,
     )
 
@@ -241,15 +283,56 @@ describe('End-to-end UI workflows', () => {
     ).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Expand topic Breadth First Search/i }))
-    expect(screen.getByText('2 total · 1 with content')).toBeInTheDocument()
+    expect(screen.getByText('Traversal')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Select topic Breadth First Search/i }))
     expect(store.getState().blocks.selectedBlockId).toBe(firstTopicId)
+  })
+
+  it('switches between category browse mode and topic snippet editing', () => {
+    const store = createAppStore()
+    const categoryId = store.getState().categories.items[0].id
+    store.dispatch(addBlock({ title: 'Topic A', categoryId }))
+    const topicId = store.getState().blocks.items[0].id
+    store.dispatch(
+      addSnippet({
+        blockId: topicId,
+        title: 'Implementation',
+        type: 'python',
+        content: 'print(1)',
+      }),
+    )
+
+    render(
+      <Provider store={store}>
+        <BlockEditor />
+      </Provider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Basic' }))
+    expect(store.getState().blocks.selectedBlockId).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Basic' })).toBeInTheDocument()
+    expect(screen.getByText('2 snippets')).toBeInTheDocument()
+
+    fireEvent.click(
+      screen.getAllByRole('button').find((button) =>
+        button.textContent.includes('Topic A') && button.textContent.includes('2 snippets'),
+      ),
+    )
+    expect(store.getState().blocks.selectedBlockId).toBe(topicId)
+    expect(screen.getByRole('heading', { name: 'Topic A' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Topic category')).toBeNull()
+    expect(screen.queryByLabelText('Topic Title')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Basic' }))
+    expect(store.getState().blocks.selectedBlockId).toBeNull()
   })
 
   it('opens the topic sidebar in the mobile sheet', () => {
     const store = createAppStore()
     store.dispatch(addCategory('Graph Theory'))
-    const categoryId = store.getState().categories.items[0].id
+    const categoryId = store.getState().categories.items.find(
+      (category) => category.name === 'Graph Theory',
+    ).id
     store.dispatch(addBlock({ title: 'Breadth First Search', categoryId }))
 
     render(
@@ -258,15 +341,15 @@ describe('End-to-end UI workflows', () => {
       </Provider>,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: /Topics \(1\)/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Categories \(2\)/i }))
     let sheet = screen.getByRole('dialog')
-    expect(within(sheet).getByText('Topics (1)')).toBeInTheDocument()
+    expect(within(sheet).getByText('Categories')).toBeInTheDocument()
     fireEvent.click(
       within(sheet).getByRole('button', { name: /Collapse Graph Theory category/i }),
     )
     fireEvent.click(within(sheet).getByRole('button', { name: /Close panel/i }))
 
-    fireEvent.click(screen.getByRole('button', { name: /Topics \(1\)/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Categories \(2\)/i }))
     sheet = screen.getByRole('dialog')
     expect(
       within(sheet).getByRole('button', { name: /Expand Graph Theory category/i }),
