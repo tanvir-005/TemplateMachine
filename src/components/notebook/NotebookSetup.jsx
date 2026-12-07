@@ -88,7 +88,7 @@ export function NotebookSetup() {
                   id="nb-team"
                   value={notebook.teamName}
                   onChange={handleMetaChange('teamName')}
-                  placeholder="e.g., Runtime Terror"
+                  placeholder="e.g., IUBAT PI"
                 />
               </div>
               <div className="space-y-1.5">
@@ -97,7 +97,7 @@ export function NotebookSetup() {
                   id="nb-university"
                   value={notebook.university}
                   onChange={handleMetaChange('university')}
-                  placeholder="e.g., State University"
+                  placeholder="e.g., International University of..."
                 />
               </div>
             </div>

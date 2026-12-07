@@ -93,8 +93,8 @@ function createLargeSampleNotebook() {
   const notebook = {
     id: 'nb-1',
     title: 'ICPC Team Reference',
-    teamName: 'Runtime Terror',
-    university: 'State University',
+    teamName: 'IUBAT PI',
+    university: 'Intenational University of...',
     contestName: 'Regional Finals',
     members: [
       { id: 'm1', name: 'Alice' },
