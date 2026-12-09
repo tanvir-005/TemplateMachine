@@ -1,4 +1,4 @@
-import{A as e,B as t,C as n,D as r,E as i,F as a,I as o,L as s,M as c,N as l,O as u,P as d,R as f,S as p,T as m,_ as h,a as g,b as _,c as v,d as y,f as b,g as x,h as S,i as C,j as w,k as ee,l as T,m as te,n as ne,o as E,p as D,r as O,s as k,t as re,u as ie,v as ae,w as A,x as j,y as oe,z as se}from"./index-B5YtceCS.js";var M={name:`arrow-left`,size:24,node:[[`path`,{d:`m12 19-7-7 7-7`,key:`1l729n`}],[`path`,{d:`M19 12H5`,key:`x3x0zl`}]]};M.node;var ce=e(M),N={name:`file-exclamation-point`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M12 9v4`,key:`juzpu7`}],[`path`,{d:`M12 17h.01`,key:`p32p05`}]],aliases:[`file-warning`]};N.node;var le=e(N),P={name:`info`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`M12 16v-4`,key:`1dtifu`}],[`path`,{d:`M12 8h.01`,key:`e9boi3`}]]};P.node;var ue=e(P),F={name:`refresh-cw`,size:24,node:[[`path`,{d:`M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8`,key:`v9h5vc`}],[`path`,{d:`M21 3v5h-5`,key:`1q7to0`}],[`path`,{d:`M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16`,key:`3uifl3`}],[`path`,{d:`M8 16H3v5`,key:`1cv678`}]]};F.node;var de=e(F),I={name:`sliders-horizontal`,size:24,node:[[`path`,{d:`M10 5H3`,key:`1qgfaw`}],[`path`,{d:`M12 19H3`,key:`yhmn1j`}],[`path`,{d:`M14 3v4`,key:`1sua03`}],[`path`,{d:`M16 17v4`,key:`1q0r14`}],[`path`,{d:`M21 12h-9`,key:`1o4lsq`}],[`path`,{d:`M21 19h-5`,key:`1rlt1p`}],[`path`,{d:`M21 5h-7`,key:`1oszz2`}],[`path`,{d:`M8 10v4`,key:`tgpxqk`}],[`path`,{d:`M8 12H3`,key:`a7s4jb`}]]};I.node;var fe=e(I),L=t(se(),1),R=`/**
+import{A as e,B as t,C as n,D as r,E as i,F as a,I as o,L as s,M as c,N as l,O as u,P as d,R as f,S as p,T as m,_ as h,a as g,b as _,c as v,d as y,f as b,g as x,h as S,i as C,j as w,k as ee,l as T,m as te,n as ne,o as E,p as D,r as O,s as k,t as re,u as ie,v as ae,w as A,x as j,y as oe,z as se}from"./index-CU4xqC_q.js";var M={name:`arrow-left`,size:24,node:[[`path`,{d:`m12 19-7-7 7-7`,key:`1l729n`}],[`path`,{d:`M19 12H5`,key:`x3x0zl`}]]};M.node;var ce=e(M),N={name:`file-exclamation-point`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M12 9v4`,key:`juzpu7`}],[`path`,{d:`M12 17h.01`,key:`p32p05`}]],aliases:[`file-warning`]};N.node;var le=e(N),P={name:`info`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`M12 16v-4`,key:`1dtifu`}],[`path`,{d:`M12 8h.01`,key:`e9boi3`}]]};P.node;var ue=e(P),F={name:`refresh-cw`,size:24,node:[[`path`,{d:`M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8`,key:`v9h5vc`}],[`path`,{d:`M21 3v5h-5`,key:`1q7to0`}],[`path`,{d:`M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16`,key:`3uifl3`}],[`path`,{d:`M8 16H3v5`,key:`1cv678`}]]};F.node;var de=e(F),I={name:`sliders-horizontal`,size:24,node:[[`path`,{d:`M10 5H3`,key:`1qgfaw`}],[`path`,{d:`M12 19H3`,key:`yhmn1j`}],[`path`,{d:`M14 3v4`,key:`1sua03`}],[`path`,{d:`M16 17v4`,key:`1q0r14`}],[`path`,{d:`M21 12h-9`,key:`1o4lsq`}],[`path`,{d:`M21 19h-5`,key:`1rlt1p`}],[`path`,{d:`M21 5h-7`,key:`1oszz2`}],[`path`,{d:`M8 10v4`,key:`tgpxqk`}],[`path`,{d:`M8 12H3`,key:`a7s4jb`}]]};I.node;var fe=e(I),L=t(se(),1),R=`/**
  * @license Paged.js v0.4.3 | MIT | https://gitlab.coko.foundation/pagedjs/pagedjs
  */
 
@@ -33202,365 +33202,365 @@ import{A as e,B as t,C as n,D as r,E as i,F as a,I as o,L as s,M as c,N as l,O a
 
 }));
 `,z=`@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(fonts/KaTeX_AMS-Regular.woff2) format("woff2"),url(fonts/KaTeX_AMS-Regular.woff) format("woff"),url(fonts/KaTeX_AMS-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2"),url(fonts/KaTeX_Caligraphic-Bold.woff) format("woff"),url(fonts/KaTeX_Caligraphic-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2"),url(fonts/KaTeX_Caligraphic-Regular.woff) format("woff"),url(fonts/KaTeX_Caligraphic-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Fraktur-Bold.woff2) format("woff2"),url(fonts/KaTeX_Fraktur-Bold.woff) format("woff"),url(fonts/KaTeX_Fraktur-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Fraktur-Regular.woff2) format("woff2"),url(fonts/KaTeX_Fraktur-Regular.woff) format("woff"),url(fonts/KaTeX_Fraktur-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Main-Bold.woff2) format("woff2"),url(fonts/KaTeX_Main-Bold.woff) format("woff"),url(fonts/KaTeX_Main-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(fonts/KaTeX_Main-BoldItalic.woff2) format("woff2"),url(fonts/KaTeX_Main-BoldItalic.woff) format("woff"),url(fonts/KaTeX_Main-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(fonts/KaTeX_Main-Italic.woff2) format("woff2"),url(fonts/KaTeX_Main-Italic.woff) format("woff"),url(fonts/KaTeX_Main-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Main-Regular.woff2) format("woff2"),url(fonts/KaTeX_Main-Regular.woff) format("woff"),url(fonts/KaTeX_Main-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(fonts/KaTeX_Math-BoldItalic.woff2) format("woff2"),url(fonts/KaTeX_Math-BoldItalic.woff) format("woff"),url(fonts/KaTeX_Math-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(fonts/KaTeX_Math-Italic.woff2) format("woff2"),url(fonts/KaTeX_Math-Italic.woff) format("woff"),url(fonts/KaTeX_Math-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url(fonts/KaTeX_SansSerif-Bold.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Bold.woff) format("woff"),url(fonts/KaTeX_SansSerif-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url(fonts/KaTeX_SansSerif-Italic.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Italic.woff) format("woff"),url(fonts/KaTeX_SansSerif-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url(fonts/KaTeX_SansSerif-Regular.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Regular.woff) format("woff"),url(fonts/KaTeX_SansSerif-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Script-Regular.woff2) format("woff2"),url(fonts/KaTeX_Script-Regular.woff) format("woff"),url(fonts/KaTeX_Script-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size1-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size1-Regular.woff) format("woff"),url(fonts/KaTeX_Size1-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size2-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size2-Regular.woff) format("woff"),url(fonts/KaTeX_Size2-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size3-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size3-Regular.woff) format("woff"),url(fonts/KaTeX_Size3-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size4-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size4-Regular.woff) format("woff"),url(fonts/KaTeX_Size4-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Typewriter-Regular.woff2) format("woff2"),url(fonts/KaTeX_Typewriter-Regular.woff) format("woff"),url(fonts/KaTeX_Typewriter-Regular.ttf) format("truetype")}.katex{font:normal 1.21em KaTeX_Main,math,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.19.1"}.katex .katex-mathml{border:0;-webkit-clip-path:inset(50%);clip-path:inset(50%);height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.katex-newline{display:block}.katex .katex-base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .katex-base,.katex .katex-strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .katex-vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .katex-thinbox{display:inline-flex;flex-direction:row;max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline,.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-rule,.katex .katex-underline .underline-line,.katex .mfrac .frac-line{min-height:1px}.katex .mspace{display:inline-block}.katex .katex-smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.katex-inner,.katex .llap>.katex-inner,.katex .rlap>.katex-inner{position:absolute}.katex .clap>.katex-fix,.katex .llap>.katex-fix,.katex .rlap>.katex-fix{display:inline-block}.katex .llap>.katex-inner{right:0}.katex .clap>.katex-inner,.katex .rlap>.katex-inner{left:0}.katex .clap>.katex-inner>span{margin-left:-50%;margin-right:50%}.katex .katex-rule{border:0 solid;display:inline-block;position:relative}.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.katex-root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .katex-sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .katex-sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .katex-sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .katex-sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .katex-sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .katex-sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .katex-sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .katex-sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .katex-sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .katex-sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .katex-sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .katex-sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .katex-sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .katex-sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .katex-sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .katex-sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .katex-sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .katex-sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .katex-sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .katex-sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .katex-sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .katex-sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .katex-sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .katex-sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .katex-sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .katex-sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .katex-sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .katex-sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .katex-sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .katex-sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .katex-sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .katex-sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .katex-sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .katex-sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .katex-sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .katex-sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .katex-sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .katex-sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .katex-sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .katex-sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .katex-sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .katex-sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .katex-sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .katex-sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .katex-sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .katex-sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .katex-sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .katex-sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .katex-sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .katex-sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .katex-sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .katex-sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .katex-sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .katex-sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .katex-sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .katex-sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .katex-sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .katex-sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .katex-sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .katex-sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .katex-sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .katex-sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .katex-sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .katex-sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .katex-sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .katex-sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .katex-sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .katex-sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .katex-sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .katex-sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .katex-sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .katex-sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .katex-sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .katex-sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .katex-sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .katex-sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .katex-sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .katex-sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .katex-sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .katex-sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .katex-sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .katex-sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .katex-sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .katex-sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .katex-sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .katex-sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .katex-sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .katex-sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .katex-sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .katex-sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .katex-sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .katex-sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .katex-sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .katex-sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .katex-sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .katex-sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .katex-sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .katex-sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .katex-sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .katex-sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .katex-sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .katex-sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .katex-sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .katex-sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .katex-sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .katex-sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .katex-sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .katex-sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .katex-sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .katex-sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .katex-sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .katex-sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .katex-sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .katex-sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .katex-sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .katex-sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .katex-sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .katex-sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .katex-sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .katex-sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .katex-sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .katex-accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .katex-accent .accent-body{position:relative}.katex .katex-accent .accent-body:not(.accent-full){width:0}.katex .katex-overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .katex-stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .katex-stretchy:after,.katex .katex-stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .katex-sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .reflectbox{display:inline-block;transform:scaleX(-1)}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.katex-tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.katex-tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
-`,B=`/* Semantic print & Paged.js document styles for TemplateMachine */
-
-@page {
-  size: A4 portrait;
-  margin: 16mm 14mm;
-}
-
-@page cover {
-  margin: 20mm 18mm;
-  @top-left { content: none; }
-  @top-right { content: none; }
-  @bottom-left { content: none; }
-  @bottom-center { content: none; }
-  @bottom-right { content: none; }
-}
-
-@page toc {
-  @top-left { content: none; }
-  @top-right { content: none; }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: #ffffff;
-  color: #111827;
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: var(--tm-body-size, 9.5pt);
-  line-height: 1.42;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-/* Cover page */
-.tm-cover {
-  page: cover;
-  break-after: page;
-  page-break-after: always;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  min-height: 210mm;
-  padding: 12mm 4mm;
-}
-
-.tm-cover-inner {
-  border-top: 2pt solid #111827;
-  border-bottom: 0.75pt solid #d1d5db;
-  padding: 14mm 0;
-}
-
-.tm-cover-title {
-  margin: 0 0 12mm 0;
-  font-size: 24pt;
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: #030712;
-}
-
-.tm-cover-team {
-  margin: 0 0 10mm;
-  font-size: 30pt;
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-align: center;
-  color: #030712;
-}
-
-.tm-cover-meta {
-  display: table;
-  width: 100%;
-  border-top: 0.5pt solid #e5e7eb;
-  padding-top: 5mm;
-}
-
-.tm-cover-row {
-  display: table-row;
-}
-
-.tm-cover-label {
-  display: table-cell;
-  width: 28mm;
-  padding: 1.4mm 4mm 1.4mm 0;
-  font-size: 8.5pt;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #6b7280;
-  vertical-align: top;
-}
-
-.tm-cover-value {
-  display: table-cell;
-  padding: 1.4mm 0;
-  font-size: 10pt;
-  color: #111827;
-  vertical-align: top;
-}
-
-.tm-cover-member {
-  display: block;
-}
-
-/* Table of Contents */
-.tm-toc {
-  page: toc;
-  break-after: page;
-  page-break-after: always;
-}
-
-.tm-toc-heading {
-  margin: 0 0 4.5mm 0;
-  padding-bottom: 2mm;
-  border-bottom: 1.25pt solid #111827;
-  font-size: 14pt;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: #111827;
-}
-
-.tm-toc-groups {
-  column-count: var(--tm-columns, 2);
-  column-gap: 5mm;
-  column-rule: 0.4pt solid #e5e7eb;
-}
-
-.tm-toc-group {
-  margin-bottom: 3.5mm;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.tm-toc-category {
-  font-size: 9.5pt;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 1mm;
-}
-
-.tm-toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 3.5mm;
-}
-
-.tm-toc-item {
-  display: flex;
-  align-items: baseline;
-  gap: 2mm;
-  padding: 0.6mm 0;
-  font-size: 9pt;
-  color: #1f2937;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.tm-toc-entry {
-  flex: 0 1 auto;
-}
-
-.tm-toc-leader {
-  flex: 1 1 auto;
-  border-bottom: 0.75pt dotted #9ca3af;
-  margin: 0 1mm;
-  min-width: 8mm;
-}
-
-.tm-toc-page {
-  flex: 0 0 auto;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 8.5pt;
-  font-weight: 600;
-  color: #111827;
-}
-
-/* Main Content Area */
-.tm-main-content {
-  page: content;
-  column-count: var(--tm-columns, 2);
-  column-gap: 5mm;
-  column-rule: 0.4pt solid #e5e7eb;
-}
-
-.tm-block {
-  margin-bottom: 4.5mm;
-}
-
-.tm-block-header {
-  border-bottom: 0.8pt solid #111827;
-  padding-bottom: 1mm;
-  margin-bottom: 2mm;
-  break-after: avoid;
-  page-break-after: avoid;
-}
-
-.tm-block-category {
-  font-size: 6.8pt;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6b7280;
-  margin-bottom: 0.5mm;
-}
-
-.tm-block-title {
-  margin: 0;
-  font-size: 10.8pt;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #030712;
-}
-
-.tm-snippet {
-  margin-bottom: 2.5mm;
-}
-
-.tm-snippet-compact {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.tm-snippet-long {
-  break-inside: auto;
-  page-break-inside: auto;
-}
-
-.tm-snippet-title {
-  margin: 0 0 1mm 0;
-  font-size: 8.2pt;
-  font-weight: 600;
-  color: #374151;
-  break-after: avoid;
-  page-break-after: avoid;
-}
-
-/* Plain Text */
-.tm-text-block {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: var(--tm-body-size, 9.5pt);
-  line-height: 1.4;
-  color: #1f2937;
-}
-
-/* LaTeX / KaTeX */
-.tm-latex-rendered,
-.tm-latex-text {
-  font-size: var(--tm-body-size, 9.5pt);
-  line-height: 1.42;
-  color: #111827;
-  overflow-wrap: anywhere;
-}
-
-.tm-latex-display {
-  margin: 1.5mm 0;
-  overflow-x: visible;
-  text-align: center;
-}
-
-.tm-latex-display .katex {
-  font-size: 1.02em;
-}
-
-.tm-latex-inline .katex {
-  font-size: 1em;
-}
-
-/* Code Blocks (no line numbers, no horizontal clipping) */
-.tm-code-block {
-  margin: 0;
-  padding: 1.8mm 2.2mm;
-  background-color: #f8f9fa;
-  border: 0.4pt solid #e5e7eb;
-  border-left: 1.5pt solid #374151;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--tm-code-size, 8.2pt);
-  line-height: 1.36;
-  tab-size: 4;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  color: #111827;
-}
-
-.tm-code {
-  font-family: inherit;
-  font-size: inherit;
-}
-
-/* Subtle print-safe syntax highlighting */
-.tok-keyword {
-  color: #1d4ed8;
-  font-weight: 600;
-}
-.tok-type {
-  color: #0f766e;
-}
-.tok-fn {
-  color: #6d28d9;
-}
-.tok-string {
-  color: #15803d;
-}
-.tok-number {
-  color: #b45309;
-}
-.tok-comment {
-  color: #6b7280;
-  font-style: italic;
-}
-.tok-macro {
-  color: #9333ea;
-}
-.tok-punct {
-  color: #374151;
-}
-
-@media screen {
-  body {
-    background: #d1d5db;
-  }
-  .pagedjs_pages {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 24px 12px;
-    background: #d1d5db;
-  }
-  .pagedjs_page {
-    background: #ffffff;
-    border: 1px solid #9ca3af;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-  }
-}
-
-@media print {
-  body {
-    background: #ffffff;
-  }
-  .pagedjs_pages {
-    padding: 0;
-    gap: 0;
-  }
-  .pagedjs_page {
-    box-shadow: none;
-    border: 0;
-    margin: 0;
-  }
-}
+`,B=`/* Semantic print & Paged.js document styles for TemplateMachine */\r
+\r
+@page {\r
+  size: A4 portrait;\r
+  margin: 16mm 14mm;\r
+}\r
+\r
+@page cover {\r
+  margin: 20mm 18mm;\r
+  @top-left { content: none; }\r
+  @top-right { content: none; }\r
+  @bottom-left { content: none; }\r
+  @bottom-center { content: none; }\r
+  @bottom-right { content: none; }\r
+}\r
+\r
+@page toc {\r
+  @top-left { content: none; }\r
+  @top-right { content: none; }\r
+}\r
+\r
+* {\r
+  box-sizing: border-box;\r
+}\r
+\r
+html,\r
+body {\r
+  margin: 0;\r
+  padding: 0;\r
+  background: #ffffff;\r
+  color: #111827;\r
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;\r
+  font-size: var(--tm-body-size, 9.5pt);\r
+  line-height: 1.42;\r
+  -webkit-print-color-adjust: exact;\r
+  print-color-adjust: exact;\r
+}\r
+\r
+/* Cover page */\r
+.tm-cover {\r
+  page: cover;\r
+  break-after: page;\r
+  page-break-after: always;\r
+  display: flex;\r
+  flex-direction: column;\r
+  justify-content: flex-start;\r
+  min-height: 210mm;\r
+  padding: 12mm 4mm;\r
+}\r
+\r
+.tm-cover-inner {\r
+  border-top: 2pt solid #111827;\r
+  border-bottom: 0.75pt solid #d1d5db;\r
+  padding: 14mm 0;\r
+}\r
+\r
+.tm-cover-title {\r
+  margin: 0 0 12mm 0;\r
+  font-size: 24pt;\r
+  font-weight: 700;\r
+  line-height: 1.18;\r
+  letter-spacing: -0.02em;\r
+  color: #030712;\r
+}\r
+\r
+.tm-cover-team {\r
+  margin: 0 0 10mm;\r
+  font-size: 30pt;\r
+  font-weight: 700;\r
+  line-height: 1.12;\r
+  letter-spacing: -0.025em;\r
+  text-align: center;\r
+  color: #030712;\r
+}\r
+\r
+.tm-cover-meta {\r
+  display: table;\r
+  width: 100%;\r
+  border-top: 0.5pt solid #e5e7eb;\r
+  padding-top: 5mm;\r
+}\r
+\r
+.tm-cover-row {\r
+  display: table-row;\r
+}\r
+\r
+.tm-cover-label {\r
+  display: table-cell;\r
+  width: 28mm;\r
+  padding: 1.4mm 4mm 1.4mm 0;\r
+  font-size: 8.5pt;\r
+  font-weight: 600;\r
+  text-transform: uppercase;\r
+  letter-spacing: 0.05em;\r
+  color: #6b7280;\r
+  vertical-align: top;\r
+}\r
+\r
+.tm-cover-value {\r
+  display: table-cell;\r
+  padding: 1.4mm 0;\r
+  font-size: 10pt;\r
+  color: #111827;\r
+  vertical-align: top;\r
+}\r
+\r
+.tm-cover-member {\r
+  display: block;\r
+}\r
+\r
+/* Table of Contents */\r
+.tm-toc {\r
+  page: toc;\r
+  break-after: page;\r
+  page-break-after: always;\r
+}\r
+\r
+.tm-toc-heading {\r
+  margin: 0 0 4.5mm 0;\r
+  padding-bottom: 2mm;\r
+  border-bottom: 1.25pt solid #111827;\r
+  font-size: 14pt;\r
+  font-weight: 700;\r
+  letter-spacing: -0.01em;\r
+  text-transform: uppercase;\r
+  color: #111827;\r
+}\r
+\r
+.tm-toc-groups {\r
+  column-count: var(--tm-columns, 2);\r
+  column-gap: 5mm;\r
+  column-rule: 0.4pt solid #e5e7eb;\r
+}\r
+\r
+.tm-toc-group {\r
+  margin-bottom: 3.5mm;\r
+  break-inside: avoid;\r
+  page-break-inside: avoid;\r
+}\r
+\r
+.tm-toc-category {\r
+  font-size: 9.5pt;\r
+  font-weight: 700;\r
+  color: #111827;\r
+  margin-bottom: 1mm;\r
+}\r
+\r
+.tm-toc-list {\r
+  list-style: none;\r
+  margin: 0;\r
+  padding: 0 0 0 3.5mm;\r
+}\r
+\r
+.tm-toc-item {\r
+  display: flex;\r
+  align-items: baseline;\r
+  gap: 2mm;\r
+  padding: 0.6mm 0;\r
+  font-size: 9pt;\r
+  color: #1f2937;\r
+  break-inside: avoid;\r
+  page-break-inside: avoid;\r
+}\r
+\r
+.tm-toc-entry {\r
+  flex: 0 1 auto;\r
+}\r
+\r
+.tm-toc-leader {\r
+  flex: 1 1 auto;\r
+  border-bottom: 0.75pt dotted #9ca3af;\r
+  margin: 0 1mm;\r
+  min-width: 8mm;\r
+}\r
+\r
+.tm-toc-page {\r
+  flex: 0 0 auto;\r
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\r
+  font-size: 8.5pt;\r
+  font-weight: 600;\r
+  color: #111827;\r
+}\r
+\r
+/* Main Content Area */\r
+.tm-main-content {\r
+  page: content;\r
+  column-count: var(--tm-columns, 2);\r
+  column-gap: 5mm;\r
+  column-rule: 0.4pt solid #e5e7eb;\r
+}\r
+\r
+.tm-block {\r
+  margin-bottom: 4.5mm;\r
+}\r
+\r
+.tm-block-header {\r
+  border-bottom: 0.8pt solid #111827;\r
+  padding-bottom: 1mm;\r
+  margin-bottom: 2mm;\r
+  break-after: avoid;\r
+  page-break-after: avoid;\r
+}\r
+\r
+.tm-block-category {\r
+  font-size: 6.8pt;\r
+  font-weight: 700;\r
+  letter-spacing: 0.08em;\r
+  text-transform: uppercase;\r
+  color: #6b7280;\r
+  margin-bottom: 0.5mm;\r
+}\r
+\r
+.tm-block-title {\r
+  margin: 0;\r
+  font-size: 10.8pt;\r
+  font-weight: 700;\r
+  line-height: 1.2;\r
+  color: #030712;\r
+}\r
+\r
+.tm-snippet {\r
+  margin-bottom: 2.5mm;\r
+}\r
+\r
+.tm-snippet-compact {\r
+  break-inside: avoid;\r
+  page-break-inside: avoid;\r
+}\r
+\r
+.tm-snippet-long {\r
+  break-inside: auto;\r
+  page-break-inside: auto;\r
+}\r
+\r
+.tm-snippet-title {\r
+  margin: 0 0 1mm 0;\r
+  font-size: 8.2pt;\r
+  font-weight: 600;\r
+  color: #374151;\r
+  break-after: avoid;\r
+  page-break-after: avoid;\r
+}\r
+\r
+/* Plain Text */\r
+.tm-text-block {\r
+  margin: 0;\r
+  white-space: pre-wrap;\r
+  overflow-wrap: anywhere;\r
+  font-size: var(--tm-body-size, 9.5pt);\r
+  line-height: 1.4;\r
+  color: #1f2937;\r
+}\r
+\r
+/* LaTeX / KaTeX */\r
+.tm-latex-rendered,\r
+.tm-latex-text {\r
+  font-size: var(--tm-body-size, 9.5pt);\r
+  line-height: 1.42;\r
+  color: #111827;\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+.tm-latex-display {\r
+  margin: 1.5mm 0;\r
+  overflow-x: visible;\r
+  text-align: center;\r
+}\r
+\r
+.tm-latex-display .katex {\r
+  font-size: 1.02em;\r
+}\r
+\r
+.tm-latex-inline .katex {\r
+  font-size: 1em;\r
+}\r
+\r
+/* Code Blocks (no line numbers, no horizontal clipping) */\r
+.tm-code-block {\r
+  margin: 0;\r
+  padding: 1.8mm 2.2mm;\r
+  background-color: #f8f9fa;\r
+  border: 0.4pt solid #e5e7eb;\r
+  border-left: 1.5pt solid #374151;\r
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\r
+  font-size: var(--tm-code-size, 8.2pt);\r
+  line-height: 1.36;\r
+  tab-size: 4;\r
+  white-space: pre-wrap;\r
+  overflow-wrap: anywhere;\r
+  word-break: break-word;\r
+  color: #111827;\r
+}\r
+\r
+.tm-code {\r
+  font-family: inherit;\r
+  font-size: inherit;\r
+}\r
+\r
+/* Subtle print-safe syntax highlighting */\r
+.tok-keyword {\r
+  color: #1d4ed8;\r
+  font-weight: 600;\r
+}\r
+.tok-type {\r
+  color: #0f766e;\r
+}\r
+.tok-fn {\r
+  color: #6d28d9;\r
+}\r
+.tok-string {\r
+  color: #15803d;\r
+}\r
+.tok-number {\r
+  color: #b45309;\r
+}\r
+.tok-comment {\r
+  color: #6b7280;\r
+  font-style: italic;\r
+}\r
+.tok-macro {\r
+  color: #9333ea;\r
+}\r
+.tok-punct {\r
+  color: #374151;\r
+}\r
+\r
+@media screen {\r
+  body {\r
+    background: #d1d5db;\r
+  }\r
+  .pagedjs_pages {\r
+    display: flex;\r
+    flex-direction: column;\r
+    align-items: center;\r
+    gap: 20px;\r
+    padding: 24px 12px;\r
+    background: #d1d5db;\r
+  }\r
+  .pagedjs_page {\r
+    background: #ffffff;\r
+    border: 1px solid #9ca3af;\r
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);\r
+  }\r
+}\r
+\r
+@media print {\r
+  body {\r
+    background: #ffffff;\r
+  }\r
+  .pagedjs_pages {\r
+    padding: 0;\r
+    gap: 0;\r
+  }\r
+  .pagedjs_page {\r
+    box-shadow: none;\r
+    border: 0;\r
+    margin: 0;\r
+  }\r
+}\r
 `;function V(e){return Array.from(String(e??``)).map(e=>{let t=e.codePointAt(0);return t===0?`\\fffd `:t<=31||t===127||`"\\<>`.includes(e)?`\\${t.toString(16)} `:e}).join(``)}var pe={small:{body:`8.2pt`,code:`7.1pt`},medium:{body:`9.2pt`,code:`7.9pt`},large:{body:`10.2pt`,code:`8.8pt`}},me={standard:{y:`16mm`,x:`14mm`},compact:{y:`10mm`,x:`9mm`}};function he(e,t=``){let n=l(e),r=pe[n.fontSize],i=me[n.margin],a=`A4 ${n.orientation}`,o=V(t?.trim()),s=n.pageNumbers?`
       @page {
         @bottom-left {
