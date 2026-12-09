@@ -151,6 +151,24 @@ describe('End-to-end UI workflows', () => {
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent(/Unsupported file type/i)
     })
+
+    // Multi-file upload imports valid files and reports invalid ones
+    expect(mainUploader).toHaveAttribute('multiple')
+    fireEvent.change(mainUploader, {
+      target: {
+        files: [
+          makeFile('kruskal.cpp', 'int kruskal() { return 0; }'),
+          makeFile('bad.png', 'binary'),
+          makeFile('bfs.py', 'def bfs():\n    pass'),
+        ],
+      },
+    })
+    await waitFor(() => {
+      const snips = store.getState().blocks.items[0].snippets
+      expect(snips.some((s) => s.title === 'kruskal' && s.type === 'cpp')).toBe(true)
+      expect(snips.some((s) => s.title === 'bfs' && s.type === 'python')).toBe(true)
+      expect(screen.getByRole('alert')).toHaveTextContent(/Unsupported file type for "bad\.png"/i)
+    })
   })
 
   it('Workflow C: creates categories in the tree and confirms cascading category deletion', async () => {
@@ -210,6 +228,8 @@ describe('End-to-end UI workflows', () => {
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveClass('max-h-[calc(100dvh-1rem)]')
     expect(dialog).toHaveClass('sm:w-[calc(100%-2rem)]')
+    expect(dialog).toHaveClass('flex-col')
+    expect(dialog).toHaveClass('overflow-hidden')
     expect(folderPickerClick).not.toHaveBeenCalled()
     expect(screen.getByText(/Graph Theory\/[\s\S]*Traversal\/[\s\S]*bfs\.cpp/i)).toBeInTheDocument()
     expect(screen.getByText(/C\+\+: \.cpp, \.cc, \.cxx, \.c, \.h, \.hpp/)).toBeInTheDocument()
@@ -223,7 +243,13 @@ describe('End-to-end UI workflows', () => {
       webkitRelativePath: 'selected/Graphs/Traversal/bfs.cpp',
       text: () => new Promise((resolve) => setTimeout(() => resolve('int bfs() {}'), 10)),
     }
-    fireEvent.change(folderInput, { target: { files: [file] } })
+    const longInvalidFile = {
+      name: 'Very_Long_Unbreakable_Problem_Name_Without_Any_Spaces_For_Overflow_Test.cpp',
+      size: 12,
+      webkitRelativePath: 'CP/Very_Long_Unbreakable_Problem_Name_Without_Any_Spaces_For_Overflow_Test.cpp',
+      text: async () => 'int main() {}',
+    }
+    fireEvent.change(folderInput, { target: { files: [file, longInvalidFile] } })
 
     expect(screen.getAllByRole('status').some((status) =>
       status.textContent.match(/Reading and checking files/i),
@@ -233,6 +259,10 @@ describe('End-to-end UI workflows', () => {
 
     await screen.findByText('Snippets (files)')
     expect(screen.getAllByText('Categories').length).toBeGreaterThan(0)
+    const issueItem = screen
+      .getByText(/Very_Long_Unbreakable_Problem_Name_Without_Any_Spaces_For_Overflow_Test\.cpp/)
+      .closest('li')
+    expect(issueItem).toHaveClass('[overflow-wrap:anywhere]')
     expect(store.getState().categories.items.map((category) => category.name)).toEqual(['Basic'])
 
     fireEvent.click(screen.getByRole('button', { name: /Import Files/i }))

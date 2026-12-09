@@ -140,23 +140,23 @@ export function AdvancedImportDialog() {
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100%-1rem)] max-w-2xl max-h-[calc(100dvh-1rem)] overflow-y-auto p-4 sm:w-[calc(100%-2rem)] sm:max-h-[calc(100dvh-2rem)] sm:p-6">
-          <DialogHeader>
+        <DialogContent className="flex w-[calc(100%-1rem)] max-w-2xl max-h-[calc(100dvh-1rem)] flex-col overflow-hidden p-4 sm:w-[calc(100%-2rem)] sm:max-h-[calc(100dvh-2rem)] sm:p-6">
+          <DialogHeader className="shrink-0 pr-6">
             <DialogTitle>Advanced Folder Import</DialogTitle>
             <DialogDescription>
               Review a folder before adding its supported files as snippets in your notebook.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4">
-            <section className="space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-700">
-              <div>
+          <div className="min-w-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden pr-1">
+            <section className="min-w-0 space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-700">
+              <div className="min-w-0">
                 <h3 className="font-semibold text-neutral-900">Folder structure</h3>
                 <p className="mt-1">
                   Choose one folder with category folders, topic folders inside them, and supported
                   files inside each topic. For example for the structure below, select 'Template' folder:
                 </p>
-                <pre className="mt-2 overflow-x-auto rounded-md border border-neutral-200 bg-white p-2 font-mono text-[11px] leading-relaxed">
+                <pre className="mt-2 max-w-full overflow-x-auto rounded-md border border-neutral-200 bg-white p-2 font-mono text-[11px] leading-relaxed">
 {`My Template/
   Graph Theory/
     Traversal/
@@ -172,7 +172,7 @@ export function AdvancedImportDialog() {
       modified sieve.py`}
                 </pre>
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-semibold text-neutral-900">Supported files</h3>
                 <p className="mt-1">
                   C++: .cpp, .cc, .cxx, .c, .h, .hpp · Python: .py · Text: .txt · LaTeX: .tex
@@ -205,15 +205,15 @@ export function AdvancedImportDialog() {
             )}
 
             {error && (
-              <div role="alert" className="flex items-start gap-2 text-sm text-red-700">
+              <div role="alert" className="flex min-w-0 items-start gap-2 text-sm text-red-700">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{error}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{error}</span>
               </div>
             )}
 
             {preview && (
               <>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
                   {[
                     ['Categories', preview.categoryCount],
                     ['Topics', preview.blockCount],
@@ -221,7 +221,7 @@ export function AdvancedImportDialog() {
                   ].map(([label, count]) => (
                     <div
                       key={label}
-                      className="rounded-lg border border-neutral-200 bg-white p-3 text-center"
+                      className="min-w-0 rounded-lg border border-neutral-200 bg-white p-3 text-center"
                     >
                       <div className="text-xl font-semibold text-neutral-900">{count}</div>
                       <div className="text-xs text-neutral-500">{label}</div>
@@ -230,13 +230,13 @@ export function AdvancedImportDialog() {
                 </div>
 
                 {preview.issues.length > 0 && (
-                  <section aria-label="Unsupported or unreadable files">
+                  <section aria-label="Unsupported or unreadable files" className="min-w-0">
                     <h3 className="mb-2 text-sm font-medium text-neutral-900">
                       Unsupported or unreadable files ({preview.issues.length})
                     </h3>
-                    <ul className="max-h-36 space-y-1 overflow-y-auto rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                    <ul className="max-h-36 space-y-1 overflow-y-auto overflow-x-hidden rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                       {preview.issues.map((issue, index) => (
-                        <li key={`${issue.path}-${index}`} className="break-words">
+                        <li key={`${issue.path}-${index}`} className="[overflow-wrap:anywhere]">
                           <span className="font-medium">{issue.path}:</span> {issue.message}
                         </li>
                       ))}
@@ -253,7 +253,7 @@ export function AdvancedImportDialog() {
             )}
           </div>
 
-          <DialogFooter className="flex-col-reverse sm:flex-row">
+          <DialogFooter className="shrink-0 flex-col-reverse sm:flex-row">
             <Button
               type="button"
               variant="outline"

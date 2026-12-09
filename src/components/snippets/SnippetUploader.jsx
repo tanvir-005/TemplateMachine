@@ -3,21 +3,43 @@ import { AlertCircle, Upload } from 'lucide-react'
 import { SUPPORTED_ACCEPT_ATTR, readSnippetFile } from '@/lib/snippetFileUpload'
 import { Button } from '@/components/ui/button'
 
-export function SnippetUploader({ onImported, label = 'Upload File', variant = 'outline', size = 'sm' }) {
+export function SnippetUploader({
+  onImported,
+  label = 'Upload File',
+  variant = 'outline',
+  size = 'sm',
+  multiple = false,
+}) {
   const inputRef = useRef(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const handleFileChange = async (e) => {
-    const file = e.target.files?.[0]
+    const files = Array.from(e.target.files || [])
     e.target.value = ''
-    if (!file) return
+    if (files.length === 0) return
 
     setError('')
     setLoading(true)
     try {
-      const result = await readSnippetFile(file)
-      onImported(result)
+      if (!multiple) {
+        const result = await readSnippetFile(files[0])
+        onImported(result)
+        return
+      }
+
+      const errors = []
+      for (const file of files) {
+        try {
+          const result = await readSnippetFile(file)
+          onImported(result)
+        } catch (err) {
+          errors.push(err?.message || `Failed to read "${file.name}".`)
+        }
+      }
+      if (errors.length > 0) {
+        setError(errors.join(' '))
+      }
     } catch (err) {
       setError(err?.message || 'Failed to read file.')
     } finally {
@@ -26,14 +48,15 @@ export function SnippetUploader({ onImported, label = 'Upload File', variant = '
   }
 
   return (
-    <div className="inline-flex flex-col items-end gap-1">
+    <div className="inline-flex max-w-full flex-col items-end gap-1">
       <input
         ref={inputRef}
         type="file"
         accept={SUPPORTED_ACCEPT_ATTR}
+        multiple={multiple}
         onChange={handleFileChange}
         className="hidden"
-        aria-label="Upload snippet file"
+        aria-label={multiple ? 'Upload snippet files' : 'Upload snippet file'}
       />
       <Button
         type="button"
@@ -48,10 +71,10 @@ export function SnippetUploader({ onImported, label = 'Upload File', variant = '
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] text-red-700"
+          className="flex max-w-full items-start gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] text-red-700"
         >
-          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-          <span>{error}</span>
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span className="min-w-0 [overflow-wrap:anywhere]">{error}</span>
         </div>
       )}
     </div>

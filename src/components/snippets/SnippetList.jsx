@@ -98,7 +98,7 @@ export function SnippetList({ block }) {
           </Button>
         </div>
 
-        <SnippetUploader label="Upload Snippet File" onImported={handleUploadNewSnippet} />
+        <SnippetUploader label="Upload Snippet Files" multiple onImported={handleUploadNewSnippet} />
       </div>
 
       {block.snippets.length === 0 ? (
